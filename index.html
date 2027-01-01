@@ -162,7 +162,7 @@ const SUPABASE_PUBLISHABLE_KEY="sb_publishable_x5zUStL2FZQSEpt-h96lqA_WA5rVldR";
 const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 let currentUser=null,cloudReady=false,cloudSaveTimer=null,activeCloudLoad=null;
 const $=id=>document.getElementById(id);
-let data={characters:[],groups:[],relationships:[],powers:[],locations:[],events:[]}, currentPhoto="", selectedId=null, tempStats=[], powerReturnToEditor=false;
+let data={characters:[],groups:[],relationships:[],powers:[],locations:[],events:[]}, currentPhoto="", currentPhotoFile=null, selectedId=null, tempStats=[], powerReturnToEditor=false;
 const normalize=()=>{for(const k of ['characters','groups','relationships','powers','locations','events'])if(!Array.isArray(data[k]))data[k]=[];data.characters.forEach(c=>{if(!Array.isArray(c.powers))c.powers=[];if(!Array.isArray(c.inventory))c.inventory=[];if(!c.location)c.location='';if(!Array.isArray(c.stats))c.stats=[];if(!Array.isArray(c.groups))c.groups=[];if(!Array.isArray(c.appearances))c.appearances=[];if(!c.currentAppearance)c.currentAppearance='' });if(!Array.isArray(data.noncanonEvents))data.noncanonEvents=[];data.characters.forEach(c=>{if(c.currentAppearance&&!c.appearances.some(a=>a.id===c.currentAppearance))c.currentAppearance='';c.appearances.forEach(a=>{if(typeof a.unlocked!=='boolean')a.unlocked=!!a.unlocked})})};
 const activePhoto=c=>c?.appearances?.find(a=>a.id===c.currentAppearance)?.photo||c?.photo||'';
  const photoUrlCache = new Map();
