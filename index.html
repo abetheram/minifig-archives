@@ -265,7 +265,37 @@ $('newBtn').onclick=()=>openEditor();$('addStat').onclick=()=>{tempStats.push({n
  $('photoPreview').src=URL.createObjectURL(f);
  $('photoPreview').style.display='block';
 };
-$('characterForm').onsubmit=e=>{e.preventDefault();const id=$('charId').value||makeId();const old=data.characters.find(c=>c.id===id);const groups=[...$('groupChecks').querySelectorAll('input:checked')].map(x=>x.value);const c={id,name:$('name').value.trim(),role:$('role').value.trim(),species:$('species').value.trim(),rarity:$('rarity').value,bio:$('bioText').value.trim(),photo:currentPhoto,groups,stats:tempStats.filter(s=>s.name.trim()).map(s=>({name:s.name.trim(),value:Math.max(0,Number(s.value)||0)})),powers:[...$('characterPowerChecks').querySelectorAll('input:checked')].map(x=>x.value),inventory:$('inventory').value.split('\n').map(x=>x.trim()).filter(Boolean),location:$('characterLocation').value,appearances:old?.appearances||[],currentAppearance:old?.currentAppearance||''};if(old)data.characters=data.characters.map(x=>x.id===id?c:x);else data.characters.push(c);save();hide('editorBack');render();renderExtras()};
+$('characterForm').onsubmit=async e=>{e.preventDefault();const id=$('charId').value||makeId();const old=data.characters.find(c=>c.id===id);const groups=[...$('groupChecks').querySelectorAll('input:checked')].map(x=>x.value);
+                                      let photoToSave=currentPhoto;
+
+if(currentPhotoFile){
+    if(!currentUser){
+        alert('Please log in before uploading a photo.');
+        return;
+    }
+
+    const extension =
+        currentPhotoFile.type==='image/png'?'png':
+        currentPhotoFile.type==='image/webp'?'webp':
+        currentPhotoFile.type==='image/gif'?'gif':'jpg';
+
+    const path=`${currentUser.id}/characters/${id}/${makeId()}.${extension}`;
+
+    const {error}=await supabaseClient
+        .storage
+        .from('character-photos')
+        .upload(path,currentPhotoFile,{
+            upsert:false,
+            contentType:currentPhotoFile.type
+        });
+
+    if(error){
+        alert('Photo upload failed: '+error.message);
+        return;
+    }
+
+    photoToSave=path;
+}const c={id,name:$('name').value.trim(),role:$('role').value.trim(),species:$('species').value.trim(),rarity:$('rarity').value,bio:$('bioText').value.trim(),photo:photoToSave,groups,stats:tempStats.filter(s=>s.name.trim()).map(s=>({name:s.name.trim(),value:Math.max(0,Number(s.value)||0)})),powers:[...$('characterPowerChecks').querySelectorAll('input:checked')].map(x=>x.value),inventory:$('inventory').value.split('\n').map(x=>x.trim()).filter(Boolean),location:$('characterLocation').value,appearances:old?.appearances||[],currentAppearance:old?.currentAppearance||''};if(old)data.characters=data.characters.map(x=>x.id===id?c:x);else data.characters.push(c);save();hide('editorBack');render();renderExtras()};
 function openDetail(id){selectedId=id;const c=data.characters.find(x=>x.id===id);if(!c)return;$('detailTitle').textContent=c.name;$('detailContent').innerHTML=`<div class="formgrid"><div>${activePhoto(c)?`<img class="photo-preview" src="${activePhoto(c)}">`:'<div class="photo-preview" style="display:grid;place-items:center">No photo</div>'}</div><div><h2>${esc(c.name)}</h2><p class="muted">${esc(c.role)} · ${esc(c.species)} · ${esc(c.rarity)}</p><p>${esc(c.bio||'No biography yet.')}</p><div class="groupchips">${c.groups.map(g=>`<span class="chip">${esc(g)}</span>`).join('')}</div></div><div class="wide"><h3>Statistics</h3><div class="stats">${c.stats.map(s=>`<div class="group-row"><span>${esc(s.name)}</span><b>${esc(s.value)}</b></div>`).join('')}</div></div><div><h3>Abilities</h3>${(c.powers||[]).map(pid=>{const p=data.powers.find(x=>x.id===pid);return p?`<div class="group-row"><b>${esc(p.name)}</b><small>${esc(p.category)}</small></div>`:''}).join('')||'<p class="muted">No abilities assigned.</p>'}</div><div><h3>Equipment</h3><p>${(c.inventory||[]).map(esc).join('<br>')||'No equipment recorded.'}</p><h3>Location</h3><p>${esc(data.locations.find(l=>l.id===c.location)?.name||'Unassigned')}</p><h3>Current appearance</h3><p>${esc(c.appearances.find(a=>a.id===c.currentAppearance)?.name||'Default look')}</p></div></div><div class="actions"><button onclick="setView('appearances');$('appearanceCharacter').value='${c.id}';renderAppearances()">Manage appearances</button><button class="primary" onclick="setView('relationships');$('treeFocus').value='${c.id}';renderTree()">View all relationships</button><button onclick="startRelationship('${c.id}')">＋ Add relationship</button></div>`;show('detailBack')}
 $('editBtn').onclick=()=>{const c=data.characters.find(x=>x.id===selectedId);hide('detailBack');openEditor(c)};$('deleteBtn').onclick=()=>{const c=data.characters.find(x=>x.id===selectedId);if(confirm(`Delete ${c.name}? This cannot be undone unless you have a backup.`)){data.characters=data.characters.filter(x=>x.id!==selectedId);save();hide('detailBack');render()}};
 function cardHTML(c){return `<div class="cardpreview" id="liveCard"><div class="cardtitle"><span>${esc(c.name.toUpperCase())}</span><span class="rarity">${esc(c.rarity.toUpperCase())}</span></div>${activePhoto(c)?`<img src="${activePhoto(c)}">`:`<div class="photo-preview" style="height:190px;display:grid;place-items:center">NO PHOTO</div>`}<div style="font-size:10px;color:#e8c77d;margin-top:7px">${esc((c.role||'CHARACTER').toUpperCase())} ${c.species?'· '+esc(c.species.toUpperCase()):''}</div><div class="cardstats">${c.stats.map(s=>`<div><span>${esc(s.name)}</span><b>${esc(s.value)}</b></div>`).join('')}</div><div class="cardbio">${esc(c.bio||'No biography added yet.')}</div><div class="cardfoot">MINIFIG ARCHIVES · ${esc(c.groups.join(' / ')||'UNAFFILIATED')}</div></div>`}
