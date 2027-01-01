@@ -165,6 +165,52 @@ const $=id=>document.getElementById(id);
 let data={characters:[],groups:[],relationships:[],powers:[],locations:[],events:[]}, currentPhoto="", selectedId=null, tempStats=[], powerReturnToEditor=false;
 const normalize=()=>{for(const k of ['characters','groups','relationships','powers','locations','events'])if(!Array.isArray(data[k]))data[k]=[];data.characters.forEach(c=>{if(!Array.isArray(c.powers))c.powers=[];if(!Array.isArray(c.inventory))c.inventory=[];if(!c.location)c.location='';if(!Array.isArray(c.stats))c.stats=[];if(!Array.isArray(c.groups))c.groups=[];if(!Array.isArray(c.appearances))c.appearances=[];if(!c.currentAppearance)c.currentAppearance='' });if(!Array.isArray(data.noncanonEvents))data.noncanonEvents=[];data.characters.forEach(c=>{if(c.currentAppearance&&!c.appearances.some(a=>a.id===c.currentAppearance))c.currentAppearance='';c.appearances.forEach(a=>{if(typeof a.unlocked!=='boolean')a.unlocked=!!a.unlocked})})};
 const activePhoto=c=>c?.appearances?.find(a=>a.id===c.currentAppearance)?.photo||c?.photo||'';
+ const photoUrlCache = new Map();
+
+async function resolvePhotoUrl(photo) {
+    if (!photo) return '';
+
+    // Existing embedded photos still work during migration.
+    if (photo.startsWith('data:') || photo.startsWith('blob:')) {
+        return photo;
+    }
+
+    const cached = photoUrlCache.get(photo);
+    if (cached && cached.expires > Date.now()) {
+        return cached.url;
+    }
+
+    const { data, error } = await supabaseClient
+        .storage
+        .from('character-photos')
+        .createSignedUrl(photo, 3600);
+
+    if (error) {
+        console.error('Could not load photo:', photo, error);
+        return '';
+    }
+
+    photoUrlCache.set(photo, {
+        url: data.signedUrl,
+        expires: Date.now() + 50 * 60 * 1000
+    });
+
+    return data.signedUrl;
+}
+ async function hydratePhotos(root=document) {
+    const images = root.querySelectorAll('img[data-photo-path]');
+
+    await Promise.all([...images].map(async img => {
+        const path = img.dataset.photoPath;
+        if (!path) return;
+
+        const url = await resolvePhotoUrl(path);
+
+        if (url && img.isConnected && img.dataset.photoPath === path) {
+            img.src = url;
+        }
+    }));
+}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function makeId(){try{if(window.crypto&&typeof window.crypto.randomUUID==='function')return window.crypto.randomUUID()}catch(e){}return 'id-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)}
 function save(){
