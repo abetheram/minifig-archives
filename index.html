@@ -967,7 +967,7 @@ function renderAppearances(){
     normalize();renderAppearanceSelectors();const c=data.characters.find(x=>x.id===$('appearanceCharacter').value)||data.characters[0];const list=$('appearanceList');if(!c){list.innerHTML='<div class="empty">Create a character before adding appearances.</div>';return}
     const sortBy=$('appearanceSort')?.value||'order';
     const looks=[...c.appearances].sort((a,b)=>sortBy==='name'?a.name.localeCompare(b.name):(Number(a.order)||0)-(Number(b.order)||0)||a.name.localeCompare(b.name));
-    list.innerHTML=looks.map(a=>`<article class="power-card${a.canon===false?' noncanon':''}">${a.photo?`<img data-photo-path="${esc(a.photo)}" style="width:100%;height:170px;object-fit:contain;background:#0d1520;border-radius:9px">`:'<div class="photo-preview" style="height:170px;display:grid;place-items:center">No appearance photo</div>'}<h3>${esc(a.name)} ${c.currentAppearance===a.id?'★':''}</h3><small class="muted">${esc(a.rarity)} · ${a.unlocked?'Unlocked':'Locked'}${a.era?` · ${esc(a.era)}`:''}</small>${a.canon===false?`<div class="badge-row"><span class="mini-badge noncanon">Non-canon${a.universe?` · ${esc(a.universe)}`:''}</span></div>`:''}<p>${esc(a.description||'No description.')}</p>${(a.modifiers||[]).length?`<div class="tag-row">${a.modifiers.map(m=>`<span class="mini-badge">${esc(m.name)} ${Number(m.delta)>0?'+':''}${Number(m.delta)}</span>`).join('')}</div>`:''}<p><b>Accessories:</b> ${esc((a.accessories||[]).join(', ')||'None listed')}</p><p><b>Colors:</b> ${esc(a.colors||'Not specified')}</p><p><b>Factions:</b> ${(a.groups||[]).map(g=>`<span class="chip" style="border-color:${esc(factionColor(g))}">${esc(g)}</span>`).join(' ')||'None assigned'}</p><div class="actions">${a.unlocked&&c.currentAppearance!==a.id?`<button class="primary" onclick="equipAppearance('${c.id}','${a.id}')">Equip</button>`:''}<button onclick="toggleAppearanceCanon('${c.id}','${a.id}')">${a.canon===false?'↑ Make canon':'⇄ Make non-canon'}</button><button onclick="editAppearance('${c.id}','${a.id}')">Edit</button><button class="danger" onclick="deleteAppearance('${c.id}','${a.id}')">Delete</button></div></article>`).join('')||'<div class="empty">No alternate appearances for this character yet. Create their first look.</div>';
+    list.innerHTML=looks.map(a=>`<article class="power-card${a.canon===false?' noncanon':''}">${a.photo?`<img data-photo-path="${esc(a.photo)}" style="width:100%;height:170px;object-fit:contain;background:#0d1520;border-radius:9px">`:'<div class="photo-preview" style="height:170px;display:grid;place-items:center">No appearance photo</div>'}<h3>${esc(a.name)} ${c.currentAppearance===a.id?'★':''}</h3><small class="muted">${esc(a.rarity)} · ${a.unlocked?'Unlocked':'Locked'}${a.era?` · ${esc(a.era)}`:''}</small>${a.canon===false?`<div class="badge-row"><span class="mini-badge noncanon">Non-canon${a.universe?` · ${esc(a.universe)}`:''}</span></div>`:''}<p>${esc(a.description||'No description.')}</p>${(a.modifiers||[]).length?`<div class="tag-row">${a.modifiers.map(m=>`<span class="mini-badge">${esc(m.name)} ${Number(m.delta)>0?'+':''}${Number(m.delta)}</span>`).join('')}</div>`:''}<p><b>Accessories:</b> ${esc((a.accessories||[]).join(', ')||'None listed')}</p><p><b>Colors:</b> ${esc(a.colors||'Not specified')}</p><p><b>Factions:</b> ${(a.groups||[]).map(g=>`<span class="chip" style="border-color:${esc(factionColor(g))}">${esc(g)}</span>`).join(' ')||'None assigned'}</p><div class="actions">${a.unlocked&&c.currentAppearance!==a.id?`<button class="primary" onclick="equipAppearance('${c.id}','${a.id}')">Equip</button>`:''}<button onclick="editAppearance('${c.id}','${a.id}')">Edit</button><button class="danger" onclick="deleteAppearance('${c.id}','${a.id}')">Delete</button></div></article>`).join('')||'<div class="empty">No alternate appearances for this character yet. Create their first look.</div>';
     hydratePhotos(list);
 }
 $('appearanceSort').onchange=renderAppearances;
@@ -1082,14 +1082,6 @@ function toggleCharacterCanon(id){
     save();render();renderNoncanon();
     if(selectedId===id)openDetail(id);
 }
-function toggleAppearanceCanon(cid,aid){
-    const c=data.characters.find(x=>x.id===cid),a=c?.appearances.find(x=>x.id===aid);if(!c||!a)return;
-    const toCanon=a.canon===false;
-    if(!confirm(`${toCanon?'Promote':'Move'} appearance "${a.name}" to ${toCanon?'canon':'non-canon'}?`))return;
-    a.canon=toCanon;
-    if(toCanon)a.universe='';
-    save();renderAppearances();render();renderNoncanon();
-}
 $('newNoncanonCharBtn').onclick=()=>openEditor(null,true);
 $('noncanonBranchFilter').onchange=renderNoncanon;
 function promoteNoncanon(id){
@@ -1122,7 +1114,7 @@ $('saveNoncanonBtn').onclick=()=>{
 
 /* ========== GLOBAL EXPORTS & FORM HOOKS ========== */
 window.editAppearance=editAppearance;window.equipAppearance=equipAppearance;window.deleteAppearance=deleteAppearance;
-window.editNoncanon=editNoncanon;window.deleteNoncanon=deleteNoncanon;window.promoteNoncanon=promoteNoncanon;window.promoteCharacterToCanon=promoteCharacterToCanon;window.toggleCharacterCanon=toggleCharacterCanon;window.toggleAppearanceCanon=toggleAppearanceCanon;
+window.editNoncanon=editNoncanon;window.deleteNoncanon=deleteNoncanon;window.promoteNoncanon=promoteNoncanon;window.promoteCharacterToCanon=promoteCharacterToCanon;window.toggleCharacterCanon=toggleCharacterCanon;
 window.showCharacterRelationships=showCharacterRelationships;window.treeSelectCharacter=treeSelectCharacter;
 window.startRelationship=startRelationship;window.editRelationship=editRelationship;window.deleteRelationship=deleteRelationship;
 window.openPowerDetail=openPowerDetail;window.editPower=editPower;window.deletePower=deletePower;
