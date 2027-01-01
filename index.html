@@ -6,14 +6,16 @@
 <title>Minifig Archives</title>
 <style>
 :root{--bg:#101722;--panel:#192536;--panel2:#223248;--ink:#f3f5f8;--muted:#a8b5c5;--gold:#e8c77d;--line:#34465d;--accent:#8cc7d8}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1b2d42,#101722 58%);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1b2d42,#101722 58%);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
 button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:9px 13px;background:var(--panel2);color:var(--ink)}button.primary{background:var(--gold);color:#1c2430;border-color:var(--gold);font-weight:750}button.ghost{background:transparent}button.danger{color:#ffb8b8;border-color:#70434a}
 header{max-width:1180px;margin:auto;padding:24px 22px 12px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
 .brand{font-weight:900;letter-spacing:.12em;font-size:clamp(20px,4vw,30px)}.sub{color:var(--muted);font-size:11px;letter-spacing:.15em}
 main{max-width:1180px;margin:auto;padding:12px 22px 48px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 20px}.toolbar input{flex:1;min-width:180px}
 input,textarea,select{width:100%;background:#111c2a;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:10px;outline:none}textarea{min-height:90px;resize:vertical}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
 .layout{display:grid;grid-template-columns:1fr 310px;gap:18px}.panel{background:rgba(25,37,54,.94);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 12px 30px #0002}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}.sectionhead h2{font-size:17px;margin:0}.count{color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.fig{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#152131;cursor:pointer;transition:.15s}.fig:hover{transform:translateY(-2px);border-color:var(--accent)}.fig.noncanon{border:1px dashed var(--gold);background:#1b2230}.fig img{width:100%;height:150px;object-fit:cover;background:#0d1520;display:block}.fig .placeholder{height:150px;display:grid;place-items:center;color:#71849b;font-size:40px;background:linear-gradient(135deg,#1d3045,#111b29)}.figbody{padding:10px}.figbody strong{display:block}.figbody small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.fig{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#152131;cursor:pointer;transition:.15s}.fig:hover{transform:translateY(-2px);border-color:var(--accent)}.fig img{width:100%;height:150px;object-fit:cover;background:#0d1520;display:block}.fig .placeholder{height:150px;display:grid;place-items:center;color:#71849b;font-size:40px;background:linear-gradient(135deg,#1d3045,#111b29)}.figbody{padding:10px}.figbody strong{display:block}.figbody small{color:var(--muted)}
+.fig.noncanon-card,.power-card.noncanon-card{border-style:dashed;border-color:var(--gold)}
+.noncanon-badge{display:inline-block;font-size:10px;border:1px dashed var(--gold);color:var(--gold);border-radius:99px;padding:2px 7px;margin-left:5px;vertical-align:middle}
 .groupchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{font-size:11px;border:1px solid #52677e;border-radius:99px;padding:3px 8px;color:#c8d8e7}
 .side h3{margin:0 0 10px}.group-list{display:flex;flex-direction:column;gap:7px}.group-row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#111c2a;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.group-row button{padding:4px 8px}
 .modalback{position:fixed;inset:0;background:#050a11c9;display:none;align-items:center;justify-content:center;padding:15px;z-index:5}.modalback.show{display:flex}.modal{width:min(900px,100%);max-height:94vh;overflow:auto;background:#182638;border:1px solid #52677e;border-radius:18px;padding:18px;box-shadow:0 24px 80px #0009}.modalhead{display:flex;justify-content:space-between;align-items:center;gap:12px}.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:10px;background:var(--panel2);border:1px solid var(--line);border-radius:9px}.check-grid label{display:flex;align-items:center;gap:7px;margin:0;font-weight:500}.check-grid input{width:auto}
@@ -25,6 +27,8 @@ footer{color:#7f91a6;font-size:11px;text-align:center;padding:24px}
 .hidden{display:none!important}.mainnav{margin-top:4px}.small{font-size:12px}
 .tree-focus-pair{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tree-canvas{position:relative;height:min(72vh,760px);min-height:520px;overflow:auto;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle at center,#20334a,#101a27 72%);overscroll-behavior:contain}.tree-stage{position:relative;min-width:100%;min-height:100%;transform-origin:top left}.tree-stage svg{position:absolute;inset:0;pointer-events:none}.tree-node{touch-action:none;user-select:none}.tree-node.dragging{cursor:grabbing;z-index:5;box-shadow:0 14px 30px #0009}.tree-controls{align-items:center}.tree-controls button:disabled{opacity:.4;cursor:not-allowed}.tree-canvas svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.tree-node{position:absolute;transform:translate(-50%,-50%);width:124px;text-align:center;background:#1c2d41;border:1px solid #60758b;border-radius:13px;padding:7px;cursor:pointer;z-index:2;box-shadow:0 8px 20px #0005}.tree-node.center{border:2px solid var(--gold);width:142px;background:#29384a}.tree-node img,.tree-avatar{width:52px;height:52px;object-fit:cover;border-radius:50%;display:block;margin:0 auto 5px;background:#101a27}.tree-avatar{display:grid;place-items:center;font-size:22px}.tree-node b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tree-node small{color:var(--muted);font-size:10px;display:block}
+.node-cycle-btn{position:absolute;top:5px;right:5px;width:22px;height:22px;padding:0;border-radius:50%;background:#101722e8;border:1px solid var(--accent);color:var(--accent);font-size:12px;line-height:1;display:grid;place-items:center;z-index:3;cursor:pointer}.node-cycle-btn:hover{background:var(--accent);color:#101722}
+.version-pill{font-size:10px;color:var(--gold);border:1px solid #e8c77d55;background:#e8c77d14;border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:middle;letter-spacing:.08em}
 .node-badge{display:inline-block;margin-top:4px;font-size:9px;padding:2px 6px;border-radius:99px;border:1px solid var(--line);background:#101a27;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .node-badge.inherited{border-color:#5f7996;color:#d6e4f2}
 .node-badge.specific{border-color:var(--accent);color:var(--accent)}
@@ -41,8 +45,7 @@ footer{color:#7f91a6;font-size:11px;text-align:center;padding:24px}
 .scope-chip{font-size:10px;border:1px solid var(--line);border-radius:99px;padding:2px 7px;color:#c8d8e7;margin-left:5px;vertical-align:middle}
 .scope-chip.specific{border-color:var(--accent);color:var(--accent)}
 .power-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.power-card h3{margin:0 0 4px}.power-card p{margin:6px 0;color:var(--muted);font-size:13px}.world-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.world-item strong{display:block}.world-item small{color:var(--muted)}.tree-empty{padding:50px;text-align:center;color:var(--muted)}
-.power-card.noncanon{border:1px dashed var(--gold);background:#1b2230}
-.badge-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.mini-badge{font-size:10px;background:#0e1926;border:1px solid var(--line);border-radius:99px;padding:2px 7px;color:var(--muted)}.mini-badge.noncanon{border-color:var(--gold);color:var(--gold);background:#e8c77d18}
+.badge-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.mini-badge{font-size:10px;background:#0e1926;border:1px solid var(--line);border-radius:99px;padding:2px 7px;color:var(--muted)}
 .faction-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;vertical-align:middle;border:1px solid #fff4}
 .mod-row{display:grid;grid-template-columns:1fr 82px auto;gap:7px;margin-bottom:6px;align-items:center}
 .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.compare-col{background:#111c2a;border:1px solid var(--line);border-radius:14px;padding:12px}.compare-col img{width:100%;height:180px;object-fit:contain;background:#0d1520;border-radius:9px;margin-bottom:8px}
@@ -71,7 +74,7 @@ footer{color:#7f91a6;font-size:11px;text-align:center;padding:24px}
 
 <div id="appShell" class="hidden">
 <header>
- <div><div class="brand">MINIFIG ARCHIVES</div><div class="sub">YOUR CHARACTERS · YOUR UNIVERSE</div></div>
+ <div><div class="brand">MINIFIG ARCHIVES <span class="version-pill">v0.7</span></div><div class="sub">YOUR CHARACTERS · YOUR UNIVERSE</div></div>
  <div class="account-tools"><span id="cloudStatus" class="cloud-status">Connecting…</span><button id="signOutBtn">Sign out</button><button class="primary" id="newBtn">＋ New character</button></div>
 </header>
 <main>
@@ -88,9 +91,9 @@ footer{color:#7f91a6;font-size:11px;text-align:center;padding:24px}
  <section id="charactersView">
   <div class="toolbar">
    <input id="search" placeholder="Search characters, bios, groups…">
+   <select id="canonFilter" style="max-width:150px"><option value="">All (canon & alt)</option><option value="canon">Canon only</option><option value="noncanon">Non-canon only</option></select>
    <select id="groupFilter" style="max-width:170px"><option value="">All groups</option></select>
    <select id="rarityFilter" style="max-width:140px"><option value="">All rarities</option><option>Common</option><option>Uncommon</option><option>Rare</option><option>Epic</option><option>Legendary</option><option>Mythic</option></select>
-   <select id="canonFilter" style="max-width:155px"><option value="all">All characters</option><option value="canon">Canon only</option><option value="noncanon">Non-canon only</option></select>
    <select id="locationFilter" style="max-width:170px"><option value="">All locations</option></select>
    <select id="powerFilter" style="max-width:170px"><option value="">All powers</option></select>
    <select id="sortBy" style="max-width:180px"><option value="name">Sort: Name</option><option value="rarity">Sort: Rarity</option><option value="appearances">Sort: Most appearances</option><option value="relationships">Sort: Most relationships</option></select>
@@ -105,7 +108,7 @@ footer{color:#7f91a6;font-size:11px;text-align:center;padding:24px}
  <!-- RELATIONSHIP TREE VIEW -->
  <section id="relationshipsView" class="hidden panel">
   <div class="sectionhead">
-   <div><h2>Relationship tree</h2><div class="muted small">Explore inherited & appearance-specific connections, the full network, or arrange your universe.</div></div>
+   <div><h2>Relationship tree</h2><div class="muted small">Click the centered character to cycle through their appearances. Connected nodes show inherited & appearance-specific links.</div></div>
    <div class="tree-focus-pair">
     <select id="treeFocus" aria-label="Focus character" style="max-width:210px"></select>
     <select id="treeAppearanceFocus" aria-label="Focus appearance" style="max-width:240px"><option value="">All appearances (inherited)</option></select>
@@ -122,7 +125,7 @@ footer{color:#7f91a6;font-size:11px;text-align:center;padding:24px}
    <button id="treeZoomOut" type="button">−</button>
    <span id="treeZoomLabel" class="muted small">100%</span>
    <button id="treeZoomIn" type="button">＋</button>
-   <span id="treeModeHint" class="muted small">Click a connected node to explore them.</span>
+   <span id="treeModeHint" class="muted small">Click the center character to cycle looks, or click a connected node to explore them.</span>
   </div>
   <div id="treeCanvas" class="tree-canvas"><div class="empty">Add characters and relationships to grow your tree.</div></div>
   <div class="tree-legend">
@@ -190,18 +193,17 @@ footer{color:#7f91a6;font-size:11px;text-align:center;padding:24px}
  <!-- NON-CANON VIEW -->
  <section id="noncanonView" class="hidden panel">
   <div class="sectionhead">
-   <div><h2>Non-canon archive</h2><div class="muted small">Alternate timelines, hypotheticals, scrapped ideas, joke events, and non-canon characters live here, separate from canon.</div></div>
+   <div><h2>Non-canon archive</h2><div class="muted small">Alternate timelines, hypotheticals, scrapped ideas, non-canon characters, and joke events live here, separate from canon.</div></div>
    <div class="tree-focus-pair">
     <select id="noncanonBranchFilter" style="max-width:220px"><option value="">All universes / branches</option></select>
-    <button id="newNoncanonCharBtn" type="button">＋ Add non-canon character</button>
     <button class="primary" id="newNoncanonBtn">＋ Add non-canon event</button>
    </div>
   </div>
-  <div id="noncanonCharList" style="margin-bottom:20px"></div>
+  <div id="noncanonCharactersList"></div>
   <div id="noncanonList"></div>
  </section>
 </main>
-<footer>MINIFIG ARCHIVES · Private cloud archive · v0.5</footer>
+<footer>MINIFIG ARCHIVES · Private cloud archive · v0.7</footer>
 </div>
 
 <!-- CHARACTER EDITOR MODAL -->
@@ -214,8 +216,8 @@ footer{color:#7f91a6;font-size:11px;text-align:center;padding:24px}
   <div><label>Title / role</label><input id="role" placeholder="Knight, captain, inventor…"></div>
   <div><label>Species / type</label><input id="species" placeholder="Human, droid, alien…"></div>
   <div><label>Rarity</label><select id="rarity"><option>Common</option><option>Uncommon</option><option selected>Rare</option><option>Epic</option><option>Legendary</option><option>Mythic</option></select></div>
-  <div><label>Canon status</label><select id="charCanon"><option value="true">Canon</option><option value="false">Non-canon</option></select></div>
-  <div id="charUniverseWrap" style="display:none"><label>Universe / branch (non-canon)</label><input id="charUniverse" placeholder="e.g. Broken Crown timeline, What-If"></div>
+  <div><label>Canon status</label><select id="charCanon"><option value="canon">Canon</option><option value="noncanon">Non-canon</option></select></div>
+  <div id="charUniverseWrap" style="display:none"><label>Universe / branch</label><input id="charUniverse" placeholder="e.g. Broken Crown timeline"></div>
   <div class="wide"><label>Character photo</label><input id="photo" type="file" accept="image/*" capture="environment"><img id="photoPreview" class="photo-preview" alt="Photo preview" style="display:none"></div>
   <div class="wide" id="initialAppearanceField"><label>What is this appearance called? *</label><input id="initialAppearanceName" required placeholder="e.g. Classic Abe, Original Armor, Civilian Outfit"><small class="muted">This will be saved as the character’s first appearance in the Appearances tab.</small></div>
   <div class="wide"><label>Biography / lore</label><textarea id="bioText" placeholder="Where did they come from? What do they want? What are they known for?"></textarea></div>
@@ -232,7 +234,7 @@ footer{color:#7f91a6;font-size:11px;text-align:center;padding:24px}
 <!-- CHARACTER DETAIL MODAL -->
 <div class="modalback" id="detailBack"><div class="modal">
  <div class="modalhead"><h2 id="detailTitle">Character</h2><button class="ghost" data-close="detailBack">✕</button></div>
- <div id="detailContent"></div><div class="actions"><button class="primary" id="editBtn">Edit character</button><button id="cardBtn">View card</button><button id="downloadCardBtn">Save card image</button><button class="danger" id="deleteBtn">Delete</button></div>
+ <div id="detailContent"></div><div class="actions"><button class="primary" id="editBtn">Edit character</button><button id="toggleCharCanonBtn">Make non-canon</button><button id="cardBtn">View card</button><button id="downloadCardBtn">Save card image</button><button class="danger" id="deleteBtn">Delete</button></div>
 </div></div>
 
 <!-- CHARACTER CARD MODAL -->
@@ -250,8 +252,10 @@ footer{color:#7f91a6;font-size:11px;text-align:center;padding:24px}
    <div><label>How B feels about A</label><select id="relToType"><option value="❤️ Loves">❤️ Loves</option><option value="🧑‍🤝‍🧑 Friends">🧑‍🤝‍🧑 Friends</option><option value="👍 Likes / respects">👍 Likes / respects</option><option value="👎 Dislikes">👎 Dislikes</option><option value="⚔️ Enemies">⚔️ Enemies</option><option value="🤝 Allies">🤝 Allies</option><option value="💔 Betrayed">💔 Betrayed</option><option value="⭐ Admires">⭐ Admires</option><option value="❓ Complicated">❓ Complicated</option><option value="👪 Family">👪 Family</option><option value="➖ Neutral">➖ Neutral</option></select></div>
    <div><label>Strength (A → B, 1–5)</label><input id="relFromStrength" type="number" min="1" max="5" value="3"></div>
    <div><label>Strength (B → A, 1–5)</label><input id="relToStrength" type="number" min="1" max="5" value="3"></div>
+   <div id="relExcludeFromWrap" class="wide" style="display:none"><label>Exclude appearances of Character A (won't inherit this relationship)</label><div id="relExcludeFrom" class="check-grid"></div></div>
+   <div id="relExcludeToWrap" class="wide" style="display:none"><label>Exclude appearances of Character B (won't inherit this relationship)</label><div id="relExcludeTo" class="check-grid"></div></div>
    <div class="wide"><label>Relationship history / notes</label><textarea id="relNotes" placeholder="How did they meet? What happened between them?"></textarea></div>
-   <div class="wide"><small class="muted">Tip: Choose <b>All appearances (inherited)</b> for a relationship that applies to every look of that character (like siblings). Choose a specific appearance for a link that only exists in that look.</small></div>
+   <div class="wide"><small class="muted">Tip: Choose <b>All appearances (inherited)</b> for a relationship that applies to every look of that character (like siblings). Use the exclude checkboxes above to leave out specific looks.</small></div>
   </div>
   <div class="actions"><button class="primary" type="button" id="saveRelationshipBtn">Save relationship</button><button type="button" data-close="relationshipBack">Cancel</button></div>
  </form>
@@ -285,10 +289,10 @@ footer{color:#7f91a6;font-size:11px;text-align:center;padding:24px}
   <div><label>Character *</label><select id="appearanceOwner" required></select></div><div><label>Appearance name *</label><input id="appearanceName" required placeholder="e.g. Winter Commander"></div>
   <div><label>Rarity</label><select id="appearanceRarity"><option>Common</option><option>Uncommon</option><option selected>Rare</option><option>Epic</option><option>Legendary</option><option>Mythic</option></select></div>
   <div><label>Unlock status</label><select id="appearanceUnlocked"><option value="false">Locked</option><option value="true">Unlocked</option></select></div>
+  <div><label>Canon status</label><select id="appearanceCanon"><option value="canon">Canon</option><option value="noncanon">Non-canon</option></select></div>
+  <div id="appearanceUniverseWrap" style="display:none"><label>Universe / branch</label><input id="appearanceUniverse" placeholder="e.g. Broken Crown timeline"></div>
   <div><label>Era / timeline label</label><input id="appearanceEra" placeholder="e.g. Original, Season 2, Future"></div>
   <div><label>Timeline order (number)</label><input id="appearanceOrder" type="number" value="0" placeholder="0"></div>
-  <div><label>Canon status</label><select id="appearanceCanon"><option value="true">Canon</option><option value="false">Non-canon</option></select></div>
-  <div id="appearanceUniverseWrap" style="display:none"><label>Universe / branch (non-canon)</label><input id="appearanceUniverse" placeholder="e.g. Broken Crown timeline, What-If"></div>
   <div class="wide"><label>Appearance photo</label><input id="appearancePhoto" type="file" accept="image/*"><img id="appearancePreview" class="photo-preview" alt="Appearance preview" style="display:none"></div>
   <div class="wide"><label>Description</label><textarea id="appearanceDescription" placeholder="What is different about this look?"></textarea></div>
   <div><label>Accessories</label><textarea id="appearanceAccessories" placeholder="One per line"></textarea></div><div><label>Colors / palette</label><textarea id="appearanceColors" placeholder="Main colors, accents, patterns..."></textarea></div>
@@ -336,7 +340,7 @@ let currentUser=null,cloudReady=false,cloudSaveTimer=null,activeCloudLoad=null;
 const $=id=>document.getElementById(id);
 
 let data={characters:[],groups:[],factionProfiles:{},relationships:[],powers:[],locations:[],events:[],noncanonEvents:[],treeLayout:{}};
-let treeMode='character', treeHistory=[], treeZoom=1, treeAutoMode=false;
+let treeMode='character', treeHistory=[], treeZoom=1, treeAutoMode=false, treeNodeCycleMap=new Map();
 let currentPhoto="", currentPhotoFile=null, selectedId=null, selectedPowerId=null;
 let tempStats=[], tempModifiers=[], powerReturnToEditor=false;
 const RARITY_ORDER={Common:1,Uncommon:2,Rare:3,Epic:4,Legendary:5,Mythic:6};
@@ -354,7 +358,7 @@ const normalize=()=>{
         if(!fp.description)fp.description='';
     });
     data.characters.forEach(c=>{
-        if(typeof c.canon!=='boolean')c.canon=true;
+        if(typeof c.noncanon!=='boolean')c.noncanon=false;
         if(typeof c.universe!=='string')c.universe='';
         if(!Array.isArray(c.powers))c.powers=[];
         if(!Array.isArray(c.inventory))c.inventory=[];
@@ -365,9 +369,9 @@ const normalize=()=>{
         if(!c.currentAppearance)c.currentAppearance='';
         if(c.currentAppearance&&!c.appearances.some(a=>a.id===c.currentAppearance))c.currentAppearance='';
         c.appearances.forEach(a=>{
-            if(typeof a.canon!=='boolean')a.canon=true;
-            if(typeof a.universe!=='string')a.universe='';
             if(typeof a.unlocked!=='boolean')a.unlocked=!!a.unlocked;
+            if(typeof a.noncanon!=='boolean')a.noncanon=false;
+            if(typeof a.universe!=='string')a.universe='';
             if(!Array.isArray(a.modifiers))a.modifiers=[];
             if(!Array.isArray(a.extraPowers))a.extraPowers=[];
             if(!a.era)a.era='';
@@ -378,6 +382,8 @@ const normalize=()=>{
     data.relationships.forEach(r=>{
         if(typeof r.fromAppearance!=='string')r.fromAppearance='';
         if(typeof r.toAppearance!=='string')r.toAppearance='';
+        if(!Array.isArray(r.excludeFromAppearances))r.excludeFromAppearances=[];
+        if(!Array.isArray(r.excludeToAppearances))r.excludeToAppearances=[];
     });
     data.powers.forEach(p=>{
         if(!p.tier)p.tier='Common skill';
@@ -405,6 +411,13 @@ const findAppearance=(c,aid)=>aid?(c?.appearances||[]).find(a=>a.id===aid)||null
 const appearancePhoto=(c,aid)=>findAppearance(c,aid)?.photo||activePhoto(c);
 const activePhoto=c=>activeAppearance(c)?.photo||c?.photo||'';
 const isSpecificRelationship=r=>!!(r.fromAppearance||r.toAppearance);
+
+function matchingAppearanceId(otherChar, otherAppId, focusLook){
+    if(otherAppId) return otherAppId;
+    if(!focusLook || !otherChar?.appearances?.length) return '';
+    const match=otherChar.appearances.find(a=>a.name.trim().toLowerCase()===focusLook.name.trim().toLowerCase());
+    return match ? match.id : '';
+}
 
 function effectiveStats(c,look){
     const map=new Map((c?.stats||[]).map(s=>[s.name,{name:s.name,base:Number(s.value)||0,mod:0}]));
@@ -524,8 +537,12 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>hide(b.datase
 
 /* ========== CHARACTERS & FACTIONS ========== */
 function render(){
-    const q=$('search').value.toLowerCase(),gf=$('groupFilter').value,rf=$('rarityFilter').value,cf=$('canonFilter')?.value||'all',lf=$('locationFilter').value,pf=$('powerFilter').value,sb=$('sortBy').value;
-    let list=data.characters.filter(c=>(!gf||c.groups.includes(gf))&&(!rf||c.rarity===rf)&&(cf==='all'||(cf==='canon'?c.canon!==false:c.canon===false))&&(!lf||c.location===lf)&&(!pf||effectivePowers(c,activeAppearance(c)).includes(pf))&&[c.name,c.role,c.species,c.bio,c.universe,...c.groups].join(' ').toLowerCase().includes(q));
+    const q=$('search').value.toLowerCase(),cf=$('canonFilter').value,gf=$('groupFilter').value,rf=$('rarityFilter').value,lf=$('locationFilter').value,pf=$('powerFilter').value,sb=$('sortBy').value;
+    let list=data.characters.filter(c=>{
+        if(cf==='canon'&&c.noncanon)return false;
+        if(cf==='noncanon'&&!c.noncanon)return false;
+        return (!gf||c.groups.includes(gf))&&(!rf||c.rarity===rf)&&(!lf||c.location===lf)&&(!pf||effectivePowers(c,activeAppearance(c)).includes(pf))&&[c.name,c.role,c.species,c.bio,c.universe,...c.groups].join(' ').toLowerCase().includes(q);
+    });
     const relCount=id=>data.relationships.filter(r=>r.from===id||r.to===id).length;
     if(sb==='name')list.sort((a,b)=>a.name.localeCompare(b.name));
     else if(sb==='rarity')list.sort((a,b)=>(RARITY_ORDER[b.rarity]||0)-(RARITY_ORDER[a.rarity]||0)||a.name.localeCompare(b.name));
@@ -533,7 +550,7 @@ function render(){
     else if(sb==='relationships')list.sort((a,b)=>relCount(b.id)-relCount(a.id)||a.name.localeCompare(b.name));
     $('figCount').textContent=`${list.length} of ${data.characters.length} characters`;
     $('empty').style.display=list.length?'none':'block';
-    $('figGrid').innerHTML=list.map(c=>`<article class="fig${c.canon===false?' noncanon':''}" data-id="${c.id}">${activePhoto(c)?`<img data-photo-path="${esc(activePhoto(c))}" alt="">`:`<div class="placeholder">♟</div>`}<div class="figbody"><strong>${esc(c.name)}</strong><small>${esc(c.role||'Unclassified')} · ${esc(c.rarity)}</small><div class="badge-row">${c.canon===false?`<span class="mini-badge noncanon">Non-canon${c.universe?` · ${esc(c.universe)}`:''}</span>`:''}<span class="mini-badge">👕 ${c.appearances.length}</span><span class="mini-badge">🔗 ${relCount(c.id)}</span></div><div class="groupchips">${c.groups.map(g=>`<span class="chip" style="border-color:${esc(factionColor(g))}">${esc(g)}</span>`).join('')}</div></div></article>`).join('');
+    $('figGrid').innerHTML=list.map(c=>`<article class="fig ${c.noncanon?'noncanon-card':''}" data-id="${c.id}">${activePhoto(c)?`<img data-photo-path="${esc(activePhoto(c))}" alt="">`:`<div class="placeholder">♟</div>`}<div class="figbody"><strong>${esc(c.name)}${c.noncanon?'<span class="noncanon-badge">Non-canon</span>':''}</strong><small>${esc(c.role||'Unclassified')} · ${esc(c.rarity)}${c.noncanon&&c.universe?' · '+esc(c.universe):''}</small><div class="badge-row"><span class="mini-badge">👕 ${c.appearances.length}</span><span class="mini-badge">🔗 ${relCount(c.id)}</span></div><div class="groupchips">${c.groups.map(g=>`<span class="chip" style="border-color:${esc(factionColor(g))}">${esc(g)}</span>`).join('')}</div></div></article>`).join('');
     hydratePhotos($('figGrid'));
     document.querySelectorAll('.fig').forEach(el=>el.onclick=()=>openDetail(el.dataset.id));
     $('groupCount').textContent=`${data.groups.length} groups`;
@@ -570,14 +587,16 @@ $('saveFactionProfileBtn').onclick=()=>{
 function groupChecks(selected=[]){$('groupChecks').innerHTML=data.groups.map(g=>`<label><input type="checkbox" value="${esc(g)}" ${selected.includes(g)?'checked':''}>${esc(g)}</label>`).join('')||'<span class="muted">No groups created yet.</span>'}
 function statEditor(stats){tempStats=stats.map(s=>({...s}));paintStats()}
 function paintStats(){$('statsEditor').innerHTML=tempStats.map((s,i)=>`<div class="statrow"><input aria-label="Stat name" data-stat-name="${i}" value="${esc(s.name)}" placeholder="Stat name"><input aria-label="Stat value" data-stat-val="${i}" type="number" min="0" max="999" value="${Number(s.value)||0}"></div>`).join('');$('statsEditor').querySelectorAll('[data-stat-name]').forEach(x=>x.oninput=()=>tempStats[+x.dataset.statName].name=x.value);$('statsEditor').querySelectorAll('[data-stat-val]').forEach(x=>x.oninput=()=>tempStats[+x.dataset.statVal].value=x.value)}
-function openEditor(c, defaultNoncanon=false){
-    $('characterForm').reset();$('charId').value=c?.id||'';$('editorTitle').textContent=c?'Edit character':(defaultNoncanon?'New non-canon character':'New character');
+$('charCanon').onchange=()=>{$('charUniverseWrap').style.display=$('charCanon').value==='noncanon'?'':'none'};
+$('appearanceCanon').onchange=()=>{$('appearanceUniverseWrap').style.display=$('appearanceCanon').value==='noncanon'?'':'none'};
+
+function openEditor(c){
+    $('characterForm').reset();$('charId').value=c?.id||'';$('editorTitle').textContent=c?'Edit character':'New character';
     $('initialAppearanceField').style.display=c?'none':'';$('initialAppearanceName').required=!c;$('initialAppearanceName').value='';
     $('name').value=c?.name||'';$('role').value=c?.role||'';$('species').value=c?.species||'';$('rarity').value=c?.rarity||'Rare';$('bioText').value=c?.bio||'';$('inventory').value=(c?.inventory||[]).join('\n');
-    const isCanon=c?(c.canon!==false):!defaultNoncanon;
-    $('charCanon').value=String(isCanon);
+    $('charCanon').value=c?.noncanon?'noncanon':'canon';
     $('charUniverse').value=c?.universe||'';
-    $('charUniverseWrap').style.display=isCanon?'none':'';
+    $('charUniverseWrap').style.display=c?.noncanon?'':'none';
     currentPhoto=c?.photo||'';currentPhotoFile=null;$('photoPreview').style.display=currentPhoto?'block':'none';$('photoPreview').src='';
     if(currentPhoto){const photoToLoad=currentPhoto;resolvePhotoUrl(photoToLoad).then(url=>{if(url && currentPhoto===photoToLoad && !currentPhotoFile){$('photoPreview').src=url;$('photoPreview').style.display='block';}});}
     groupChecks(c?.groups||[]);statEditor(c?.stats||[{name:'Strength',value:5},{name:'Defense',value:5},{name:'Agility',value:5},{name:'Intelligence',value:5}]);
@@ -585,7 +604,6 @@ function openEditor(c, defaultNoncanon=false){
     $('characterLocation').value=c?.location||'';paintCharacterPowers(c?.powers||[]);show('editorBack');
 }
 $('newBtn').onclick=()=>openEditor();$('addStat').onclick=()=>{tempStats.push({name:'New stat',value:0});paintStats()};
-$('charCanon').onchange=()=>{$('charUniverseWrap').style.display=$('charCanon').value==='false'?'':'none'};
 $('photo').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>3*1024*1024){alert('Please choose a photo under 3 MB.');e.target.value='';return;}currentPhotoFile=f;$('photoPreview').src=URL.createObjectURL(f);$('photoPreview').style.display='block';};
 $('characterForm').onsubmit=async e=>{
     e.preventDefault();const id=$('charId').value||makeId();const old=data.characters.find(c=>c.id===id);const groups=[...$('groupChecks').querySelectorAll('input:checked')].map(x=>x.value);
@@ -598,11 +616,11 @@ $('characterForm').onsubmit=async e=>{
         if(error){alert('Photo upload failed: '+error.message);return;}
         photoToSave=path;
     }
-    const canon=$('charCanon').value!=='false';
-    const universe=canon?'':$('charUniverse').value.trim();
+    const isNoncanon=$('charCanon').value==='noncanon';
+    const universe=isNoncanon?$('charUniverse').value.trim():'';
     const initialAppearanceId=old?null:makeId();
-    const initialAppearance=old?null:{id:initialAppearanceId,name:$('initialAppearanceName').value.trim(),rarity:$('rarity').value,unlocked:true,era:'Original',order:0,modifiers:[],extraPowers:[],photo:photoToSave,description:'Original appearance',accessories:[],colors:'',notes:'',groups:[...groups]};
-    const c={id,name:$('name').value.trim(),role:$('role').value.trim(),species:$('species').value.trim(),rarity:$('rarity').value,canon,universe,bio:$('bioText').value.trim(),photo:photoToSave,groups,stats:tempStats.filter(s=>s.name.trim()).map(s=>({name:s.name.trim(),value:Math.max(0,Number(s.value)||0)})),powers:[...$('characterPowerChecks').querySelectorAll('input:checked')].map(x=>x.value),inventory:$('inventory').value.split('\n').map(x=>x.trim()).filter(Boolean),location:$('characterLocation').value,appearances:old?.appearances||[initialAppearance],currentAppearance:old?.currentAppearance||initialAppearanceId||''};
+    const initialAppearance=old?null:{id:initialAppearanceId,name:$('initialAppearanceName').value.trim(),rarity:$('rarity').value,unlocked:true,noncanon:isNoncanon,universe,era:'Original',order:0,modifiers:[],extraPowers:[],photo:photoToSave,description:'Original appearance',accessories:[],colors:'',notes:'',groups:[...groups]};
+    const c={id,name:$('name').value.trim(),role:$('role').value.trim(),species:$('species').value.trim(),rarity:$('rarity').value,noncanon:isNoncanon,universe,bio:$('bioText').value.trim(),photo:photoToSave,groups,stats:tempStats.filter(s=>s.name.trim()).map(s=>({name:s.name.trim(),value:Math.max(0,Number(s.value)||0)})),powers:[...$('characterPowerChecks').querySelectorAll('input:checked')].map(x=>x.value),inventory:$('inventory').value.split('\n').map(x=>x.trim()).filter(Boolean),location:$('characterLocation').value,appearances:old?.appearances||[initialAppearance],currentAppearance:old?.currentAppearance||initialAppearanceId||''};
     if(old)data.characters=data.characters.map(x=>x.id===id?c:x);else data.characters.push(c);
     save();hide('editorBack');render();renderExtras();renderNoncanon();
 };
@@ -610,9 +628,15 @@ function openDetail(id){
     selectedId=id;const c=data.characters.find(x=>x.id===id);if(!c)return;
     const look=activeAppearance(c),effStats=effectiveStats(c,look),effPow=effectivePowers(c,look);
     $('detailTitle').textContent=c.name;
-    $('detailContent').innerHTML=`<div class="formgrid"><div>${activePhoto(c)?`<img class="photo-preview" data-photo-path="${esc(activePhoto(c))}">`:'<div class="photo-preview" style="display:grid;place-items:center">No photo</div>'}</div><div><h2>${esc(c.name)}${c.canon===false?` <span class="mini-badge noncanon" style="vertical-align:middle">Non-canon${c.universe?` · ${esc(c.universe)}`:''}</span>`:''}</h2><p class="muted">${esc(c.role)} · ${esc(c.species)} · ${esc(c.rarity)}</p><p>${esc(c.bio||'No biography yet.')}</p><div class="groupchips">${c.groups.map(g=>`<span class="chip" style="border-color:${esc(factionColor(g))}">${esc(g)}</span>`).join('')}</div></div><div class="wide"><h3>Statistics${look?` (with ${esc(look.name)})`:''}</h3><div class="stats">${effStats.map(s=>`<div class="group-row"><span>${esc(s.name)}</span><b>${esc(s.value)}${s.mod?` <small class="muted">(${s.mod>0?'+':''}${s.mod})</small>`:''}</b></div>`).join('')}</div></div><div><h3>Abilities</h3>${effPow.map(pid=>{const p=data.powers.find(x=>x.id===pid);return p?`<div class="group-row"><b>${esc(p.name)}</b><small>${esc(p.category)}${!(c.powers||[]).includes(pid)?' · from look':''}</small></div>`:''}).join('')||'<p class="muted">No abilities assigned.</p>'}</div><div><h3>Equipment</h3><p>${(c.inventory||[]).map(esc).join('<br>')||'No equipment recorded.'}</p><h3>Location</h3><p>${esc(data.locations.find(l=>l.id===c.location)?.name||'Unassigned')}</p><h3>Current appearance</h3><p>${esc(look?.name||'Default look')}</p></div></div><div class="actions"><button onclick="hide('detailBack');setView('appearances');$('appearanceCharacter').value='${c.id}';renderAppearances()">Manage appearances</button><button class="primary" onclick="hide('detailBack');setView('relationships');$('treeFocus').value='${c.id}';populateAppearanceSelect($('treeAppearanceFocus'),'${c.id}','${c.currentAppearance||''}');renderTree()">View relationships</button><button onclick="hide('detailBack');startRelationship('${c.id}','${c.currentAppearance||''}')">＋ Add relationship</button><button onclick="toggleCharacterCanon('${c.id}')">${c.canon===false?'↑ Promote to canon':'⇄ Make non-canon'}</button></div>`;
+    $('toggleCharCanonBtn').textContent=c.noncanon?'Promote to canon':'Make non-canon';
+    $('detailContent').innerHTML=`<div class="formgrid"><div>${activePhoto(c)?`<img class="photo-preview" data-photo-path="${esc(activePhoto(c))}">`:'<div class="photo-preview" style="display:grid;place-items:center">No photo</div>'}</div><div><h2>${esc(c.name)}${c.noncanon?'<span class="noncanon-badge">Non-canon</span>':''}</h2><p class="muted">${esc(c.role)} · ${esc(c.species)} · ${esc(c.rarity)}${c.noncanon&&c.universe?' · '+esc(c.universe):''}</p><p>${esc(c.bio||'No biography yet.')}</p><div class="groupchips">${c.groups.map(g=>`<span class="chip" style="border-color:${esc(factionColor(g))}">${esc(g)}</span>`).join('')}</div></div><div class="wide"><h3>Statistics${look?` (with ${esc(look.name)})`:''}</h3><div class="stats">${effStats.map(s=>`<div class="group-row"><span>${esc(s.name)}</span><b>${esc(s.value)}${s.mod?` <small class="muted">(${s.mod>0?'+':''}${s.mod})</small>`:''}</b></div>`).join('')}</div></div><div><h3>Abilities</h3>${effPow.map(pid=>{const p=data.powers.find(x=>x.id===pid);return p?`<div class="group-row"><b>${esc(p.name)}</b><small>${esc(p.category)}${!(c.powers||[]).includes(pid)?' · from look':''}</small></div>`:''}).join('')||'<p class="muted">No abilities assigned.</p>'}</div><div><h3>Equipment</h3><p>${(c.inventory||[]).map(esc).join('<br>')||'No equipment recorded.'}</p><h3>Location</h3><p>${esc(data.locations.find(l=>l.id===c.location)?.name||'Unassigned')}</p><h3>Current appearance</h3><p>${esc(look?.name||'Default look')}</p></div></div><div class="actions"><button onclick="hide('detailBack');setView('appearances');$('appearanceCharacter').value='${c.id}';renderAppearances()">Manage appearances</button><button class="primary" onclick="hide('detailBack');setView('relationships');$('treeFocus').value='${c.id}';populateAppearanceSelect($('treeAppearanceFocus'),'${c.id}','${c.currentAppearance||''}');renderTree()">View relationships</button><button onclick="hide('detailBack');startRelationship('${c.id}','${c.currentAppearance||''}')">＋ Add relationship</button></div>`;
     hydratePhotos($('detailContent'));show('detailBack');
 }
+$('toggleCharCanonBtn').onclick=()=>{
+    const c=data.characters.find(x=>x.id===selectedId);if(!c)return;
+    c.noncanon=!c.noncanon;
+    save();render();renderNoncanon();openDetail(c.id);
+};
 $('editBtn').onclick=()=>{const c=data.characters.find(x=>x.id===selectedId);hide('detailBack');openEditor(c)};
 $('deleteBtn').onclick=()=>{const c=data.characters.find(x=>x.id===selectedId);if(confirm(`Delete ${c.name}? This cannot be undone unless you have a backup.`)){data.characters=data.characters.filter(x=>x.id!==selectedId);data.relationships=data.relationships.filter(r=>r.from!==selectedId&&r.to!==selectedId);save();hide('detailBack');render();renderExtras();renderNoncanon()}};
 function cardHTML(c){const look=activeAppearance(c),cardGroups=look?.groups?.length?look.groups:c.groups,effStats=effectiveStats(c,look);return `<div class="cardpreview" id="liveCard"><div class="cardtitle"><span>${esc(c.name.toUpperCase())}</span><span class="rarity">${esc((look?.rarity||c.rarity).toUpperCase())}</span></div>${activePhoto(c)?`<img data-photo-path="${esc(activePhoto(c))}">`:`<div class="photo-preview" style="height:190px;display:grid;place-items:center">NO PHOTO</div>`}<div style="font-size:10px;color:#e8c77d;margin-top:7px">${esc((c.role||'CHARACTER').toUpperCase())} ${c.species?'· '+esc(c.species.toUpperCase()):''}</div>${look?.description?`<div class="cardbio">${esc(look.description)}</div>`:''}<div class="cardstats">${effStats.map(s=>`<div><span>${esc(s.name)}</span><b>${esc(s.value)}${s.mod?` (${s.mod>0?'+':''}${s.mod})`:''}</b></div>`).join('')}</div><div class="cardbio">${esc(c.bio||'No biography added yet.')}</div><div class="cardfoot">MINIFIG ARCHIVES · ${esc(cardGroups.join(' / ')||'UNAFFILIATED')}</div></div>`}
@@ -621,7 +645,7 @@ $('downloadCardBtn').onclick=()=>{const c=data.characters.find(x=>x.id===selecte
 $('saveCardBtn').onclick=()=>{const c=data.characters.find(x=>x.id===selectedId);downloadCard(c)};
 async function downloadCard(c){const photo=await resolvePhotoUrl(activePhoto(c));const look=activeAppearance(c),effStats=effectiveStats(c,look);const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1050"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="width:720px;height:1050px;box-sizing:border-box;padding:24px;background:#182638;color:#f3f5f8;font-family:Arial,sans-serif"><div style="border:4px solid #e8c77d;border-radius:28px;height:100%;padding:24px;box-sizing:border-box"><h1 style="color:#e8c77d">${esc(c.name)}</h1><div style="font-size:20px;color:#e8c77d">${esc(look?.rarity||c.rarity)} · ${esc(c.role)}</div>${photo?`<img src="${esc(photo)}" style="width:100%;height:410px;object-fit:cover;border-radius:12px;margin-top:20px"/>`:'<div style="height:410px;margin-top:20px;background:#101a29;border-radius:12px"></div>'}<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px">${effStats.map(s=>`<div style="background:#0e1926;padding:12px;border-radius:8px">${esc(s.name)} <b style="float:right">${esc(s.value)}</b></div>`).join('')}</div><p style="font-size:19px;line-height:1.5;margin-top:24px">${esc(c.bio)}</p><p style="color:#e8c77d;margin-top:30px">${esc((look?.groups?.length?look.groups:c.groups).join(' · '))}</p></div></div></foreignObject></svg>`;const blob=new Blob([svg],{type:'image/svg+xml'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(c.name||'character').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'-card.svg';a.click();URL.revokeObjectURL(url)}
 $('addGroup').onclick=()=>{const g=$('newGroup').value.trim();if(!g)return;if(data.groups.some(x=>x.toLowerCase()===g.toLowerCase())){alert('That group already exists.');return}data.groups.push(g);data.factionProfiles[g]={description:'',color:'#8cc7d8',hq:'',leaders:[]};$('newGroup').value='';save();render()};
-$('search').oninput=render;$('groupFilter').onchange=render;$('rarityFilter').onchange=render;$('canonFilter').onchange=render;$('locationFilter').onchange=render;$('powerFilter').onchange=render;$('sortBy').onchange=render;
+$('search').oninput=render;$('canonFilter').onchange=render;$('groupFilter').onchange=render;$('rarityFilter').onchange=render;$('locationFilter').onchange=render;$('powerFilter').onchange=render;$('sortBy').onchange=render;
 $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download='minifig-archives-backup.json';a.click();URL.revokeObjectURL(u)};
 $('importBtn').onclick=()=>$('backupFile').click();$('backupFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.characters)||!Array.isArray(d.groups))throw Error();if(confirm('Replace this archive with the imported backup?')){data=d;normalize();save();render();renderExtras();renderAppearances();renderNoncanon()}}catch(err){alert('That file does not look like a Minifig Archives backup.')}};r.readAsText(f)};
 
@@ -664,7 +688,7 @@ function renderExtras(){
 function setView(name){['characters','relationships','powers','world','appearances','noncanon'].forEach(v=>$(v+'View').classList.toggle('hidden',v!==name));document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('primary',b.dataset.view===name));if(name==='relationships')renderTree();if(name==='powers'||name==='world')renderExtras();if(name==='appearances')renderAppearances();if(name==='noncanon')renderNoncanon()}
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));
 
-/* ========== RELATIONSHIP TREE WITH INHERITANCE ========== */
+/* ========== RELATIONSHIP TREE WITH INHERITANCE & EXCLUSIONS ========== */
 function treeSelectCharacter(id, appearanceId=''){
     if(!id)return;
     const currentId=$('treeFocus').value, currentApp=$('treeAppearanceFocus').value;
@@ -674,23 +698,24 @@ function treeSelectCharacter(id, appearanceId=''){
     treeMode='character';
     renderTree();
 }
-function treeCycleAppearance(charId, currentAppId=''){
-    const c=data.characters.find(x=>x.id===charId);
-    if(!c || !c.appearances?.length) return;
-    const order=['', ...c.appearances.map(a=>a.id)];
-    const idx=order.indexOf(currentAppId);
-    const nextApp=order[(idx+1)%order.length];
-    treeSelectCharacter(charId, nextApp);
-}
-function matchingAppearanceId(charObj, sourceLook){
-    if(!charObj || !sourceLook) return '';
-    const exact = (charObj.appearances||[]).find(a=>a.name.trim().toLowerCase()===sourceLook.name.trim().toLowerCase());
-    return exact ? exact.id : '';
+function treeCycleAppearance(){
+    const id=$('treeFocus').value;
+    const c=data.characters.find(x=>x.id===id);
+    if(!c || !c.appearances || !c.appearances.length)return;
+    const currentApp=$('treeAppearanceFocus').value||'';
+    const cycle=['', ...c.appearances.map(a=>a.id)];
+    const idx=cycle.indexOf(currentApp);
+    const nextApp=cycle[(idx+1)%cycle.length];
+    treeHistory.push({id, app:currentApp});
+    $('treeAppearanceFocus').value=nextApp;
+    renderTree();
 }
 function getRelationshipsForFocus(charId, appId){
     return data.relationships.filter(r=>{
-        const matchFrom = r.from===charId && (r.fromAppearance==='' || (appId && r.fromAppearance===appId));
-        const matchTo   = r.to===charId   && (r.toAppearance===''   || (appId && r.toAppearance===appId));
+        const isExFrom = appId && (r.excludeFromAppearances||[]).includes(appId);
+        const isExTo   = appId && (r.excludeToAppearances||[]).includes(appId);
+        const matchFrom = r.from===charId && (r.fromAppearance==='' || (appId && r.fromAppearance===appId)) && !isExFrom;
+        const matchTo   = r.to===charId   && (r.toAppearance===''   || (appId && r.toAppearance===appId)) && !isExTo;
         if(appId) return matchFrom || matchTo;
         return r.from===charId || r.to===charId;
     });
@@ -748,7 +773,7 @@ function renderTree(){
     $('treeAuto').classList.toggle('hidden',treeMode!=='world');
     $('treeReset').classList.toggle('hidden',treeMode!=='world');
     $('treeAppearanceFocus').style.display=treeMode==='character'?'':'none';
-    $('treeModeHint').textContent=treeMode==='character'?'Showing inherited (All appearances) + exact appearance links. Click any connected node to focus it.':treeMode==='faction'?'Only members of the selected faction and their relationships are shown.':'Drag characters to arrange your world. Positions are saved automatically.';
+    $('treeModeHint').textContent=treeMode==='character'?'Click the center character to cycle looks, or click a connected node to focus it.':treeMode==='faction'?'Only members of the selected faction and their relationships are shown.':'Drag characters to arrange your world. Positions are saved automatically.';
 
     const isCharacter=treeMode==='character';
     const factionSelect=$('treeFaction');
@@ -774,11 +799,11 @@ function renderTree(){
         rels.forEach(r=>{
             const outgoing=r.from===center.id && (r.fromAppearance==='' || (focusAppId && r.fromAppearance===focusAppId));
             const otherId=outgoing?r.to:r.from;
-            const rawOtherAppId=outgoing?r.toAppearance:r.fromAppearance;
             if(otherId===center.id)return;
             const otherChar=data.characters.find(x=>x.id===otherId);
             if(!otherChar)return;
-            const otherAppId=rawOtherAppId || (!isSpecificRelationship(r) && focusLook ? matchingAppearanceId(otherChar, focusLook) : '');
+            const rawOtherAppId=outgoing?r.toAppearance:r.fromAppearance;
+            const otherAppId=matchingAppearanceId(otherChar, rawOtherAppId, focusLook);
             const key=`${otherId}::${otherAppId}`;
             if(key===centerKey)return;
             if(!nodeMap.has(key)){
@@ -799,9 +824,9 @@ function renderTree(){
             const otherId=outgoing?r.to:r.from;
             if(otherId===center.id)return;
             const otherChar=data.characters.find(x=>x.id===otherId);
-            const rawOtherAppId=outgoing?r.toAppearance:r.fromAppearance;
-            const resolvedOtherAppId=rawOtherAppId || (!isSpecificRelationship(r) && focusLook ? matchingAppearanceId(otherChar, focusLook) : '');
-            const otherKey=`${otherId}::${resolvedOtherAppId}`;
+            if(!otherChar)return;
+            const otherAppId=matchingAppearanceId(otherChar, outgoing?r.toAppearance:r.fromAppearance, focusLook);
+            const otherKey=`${otherId}::${otherAppId}`;
             if(!nodeMap.has(otherKey))return;
             validEdges.push({r,fromNode:nodeMap.get(centerKey),toNode:nodeMap.get(otherKey)});
             if(!edgeGroups.has(otherKey))edgeGroups.set(otherKey,[]);
@@ -811,18 +836,49 @@ function renderTree(){
             const list=edgeGroups.get(toNode.key);
             return buildCurvedEdgeSVG(fromNode,toNode,r,list.indexOf(r.id),list.length);
         }).join('');
+        const hasApps=(center.appearances||[]).length>0;
         const nodes=[...nodeMap.values()].map(n=>{
-            const photo=appearancePhoto(n.char,n.appId);
-            const hasApps=n.char.appearances.length>0;
+            let displayAppId=n.appId;
+            let applicable=[];
+            if(!n.isCenter){
+                if(!n.appId && (n.char.appearances||[]).length){
+                    applicable=n.char.appearances.filter(a=>{
+                        return validEdges.some(({r})=>{
+                            const outgoing=r.from===center.id && (r.fromAppearance==='' || (focusAppId && r.fromAppearance===focusAppId));
+                            if(outgoing && r.to===n.char.id && r.toAppearance==='') return !(r.excludeToAppearances||[]).includes(a.id);
+                            if(!outgoing && r.from===n.char.id && r.fromAppearance==='') return !(r.excludeFromAppearances||[]).includes(a.id);
+                            return false;
+                        });
+                    });
+                }
+                if(applicable.length>0){
+                    const cycleList=['', ...applicable.map(a=>a.id)];
+                    const idx=treeNodeCycleMap.get(n.key)||0;
+                    displayAppId=cycleList[idx % cycleList.length];
+                }
+            }
+            const displayLook=findAppearance(n.char, displayAppId);
+            const photo=appearancePhoto(n.char, displayAppId);
+            const scopeLabel=displayLook?displayLook.name:n.scopeLabel;
+            const isSpec=!!displayLook || n.isSpecific;
             const subLabel=n.isCenter?(hasApps?'Click to cycle look':'FOCUSED'):'Click to focus';
-            return `<button class="tree-node ${n.isCenter?'center':''}" data-tree-id="${esc(n.char.id)}" data-tree-app="${esc(n.appId)}" data-is-center="${n.isCenter?'1':'0'}" style="left:${n.x}px;top:${n.y}px">${photo?`<img data-photo-path="${esc(photo)}">`:'<span class="tree-avatar">♟</span>'}<b>${esc(n.char.name)}</b><small>${subLabel}</small><span class="node-badge ${n.isSpecific?'specific':'inherited'}">${esc(n.scopeLabel)}</span></button>`;
+            const cycleBtn=(!n.isCenter && applicable.length>0)?`<span class="node-cycle-btn" data-cycle-key="${esc(n.key)}" title="Cycle applicable appearances">↻</span>`:'';
+            return `<button class="tree-node ${n.isCenter?'center':''}" data-tree-id="${esc(n.char.id)}" data-tree-app="${esc(displayAppId)}" data-is-center="${n.isCenter?'1':'0'}" style="left:${n.x}px;top:${n.y}px">${cycleBtn}${photo?`<img data-photo-path="${esc(photo)}">`:'<span class="tree-avatar">♟</span>'}<b>${esc(n.char.name)}</b><small>${subLabel}</small><span class="node-badge ${isSpec?'specific':'inherited'}">${esc(scopeLabel)}</span></button>`;
         }).join('');
         const stageW=Math.max(w,box.clientWidth-4),stageH=h;
         box.innerHTML=`<div class="tree-stage" id="treeStage" style="width:${stageW}px;height:${stageH}px;transform:scale(${treeZoom})"><svg viewBox="0 0 ${stageW} ${stageH}" width="${stageW}" height="${stageH}">${svgEdges}</svg>${nodes}</div>`;
         $('treeZoomLabel').textContent=Math.round(treeZoom*100)+'%';hydratePhotos(box);
+        box.querySelectorAll('.node-cycle-btn').forEach(btn=>{
+            btn.addEventListener('click',e=>{
+                e.stopPropagation();
+                const k=btn.dataset.cycleKey;
+                treeNodeCycleMap.set(k, (treeNodeCycleMap.get(k)||0)+1);
+                renderTree();
+            });
+        });
         box.querySelectorAll('.tree-node').forEach(node=>{
             node.addEventListener('click',()=>{
-                if(node.dataset.isCenter==='1')treeCycleAppearance(node.dataset.treeId, node.dataset.treeApp||'');
+                if(node.dataset.isCenter==='1') treeCycleAppearance();
                 else treeSelectCharacter(node.dataset.treeId, node.dataset.treeApp||'');
             });
         });
@@ -872,20 +928,47 @@ function showCharacterRelationships(id, appId=''){
     const renderCard=r=>{
         const outgoing=r.from===id && (r.fromAppearance==='' || (appId && r.fromAppearance===appId));
         const otherId=outgoing?r.to:r.from;
-        const otherAppId=outgoing?r.toAppearance:r.fromAppearance;
+        const rawOtherAppId=outgoing?r.toAppearance:r.fromAppearance;
         const selfAppId=outgoing?r.fromAppearance:r.toAppearance;
         const other=data.characters.find(x=>x.id===otherId);
         if(!other)return'';
+        const otherAppId=matchingAppearanceId(other, rawOtherAppId, focusLook);
         const otherLook=findAppearance(other,otherAppId);
         const selfLook=findAppearance(c,selfAppId);
         const isSpec=isSpecificRelationship(r);
-        return `<div class="rel-card ${isSpec?'specific':''}"><div><b class="rel-jump" onclick="treeSelectCharacter('${esc(other.id)}','${esc(otherAppId)}')">${esc(other.name)}</b><span class="scope-chip ${otherLook?'specific':''}">${esc(otherLook?otherLook.name:'All appearances')}</span><div style="margin-top:4px">${esc(outgoing?r.fromType:r.toType)} <span class="muted">(${outgoing?r.fromStrength:r.toStrength}/5)</span> · They feel: ${esc(outgoing?r.toType:r.fromType)}</div><div class="small muted">Applies to ${esc(c.name)}: <b>${esc(selfLook?selfLook.name:'All appearances (inherited)')}</b></div><small class="muted">${esc(r.notes||'No history added.')}</small></div><div class="rel-actions"><button onclick="treeSelectCharacter('${esc(other.id)}','${esc(otherAppId)}')">Focus</button><button onclick="editRelationship('${esc(r.id)}')">Edit</button><button class="danger" onclick="deleteRelationship('${esc(r.id)}')">Delete</button></div></div>`;
+        const canExclude=!!appId && ((outgoing && r.fromAppearance==='') || (!outgoing && r.toAppearance===''));
+        return `<div class="rel-card ${isSpec?'specific':''}"><div><b class="rel-jump" onclick="treeSelectCharacter('${esc(other.id)}','${esc(otherAppId)}')">${esc(other.name)}</b><span class="scope-chip ${otherLook?'specific':''}">${esc(otherLook?otherLook.name:'All appearances')}</span><div style="margin-top:4px">${esc(outgoing?r.fromType:r.toType)} <span class="muted">(${outgoing?r.fromStrength:r.toStrength}/5)</span> · They feel: ${esc(outgoing?r.toType:r.fromType)}</div><div class="small muted">Applies to ${esc(c.name)}: <b>${esc(selfLook?selfLook.name:'All appearances (inherited)')}</b></div><small class="muted">${esc(r.notes||'No history added.')}</small></div><div class="rel-actions"><button onclick="treeSelectCharacter('${esc(other.id)}','${esc(otherAppId)}')">Focus</button>${canExclude?`<button onclick="excludeAppearanceFromRelationship('${esc(r.id)}','${esc(id)}','${esc(appId)}')">Hide for this look</button>`:''}<button onclick="editRelationship('${esc(r.id)}')">Edit</button><button class="danger" onclick="deleteRelationship('${esc(r.id)}')">Delete</button></div></div>`;
     };
     const titleLabel=focusLook?`${esc(c.name)} (${esc(focusLook.name)})`:`${esc(c.name)} (All appearances)`;
     $('relationshipFocus').innerHTML=`<div class="sectionhead"><div><h2>${titleLabel}: relationships</h2><div class="muted small">${rels.length} connection${rels.length===1?'':'s'} shown${focusLook?' · includes inherited All appearances links':''}</div></div><button class="primary" onclick="startRelationship('${esc(id)}','${esc(appId)}')">＋ Add relationship</button></div>`
         + (inherited.length?`<div class="rel-group-head">Inherited (All appearances) · ${inherited.length}</div>`+inherited.map(renderCard).join(''):'')
         + (specific.length?`<div class="rel-group-head specific">Specific appearance · ${specific.length}</div>`+specific.map(renderCard).join(''):'')
         + (!rels.length?'<div class="empty">No relationships recorded for this focus yet.</div>':'');
+}
+function paintRelExcludeChecks(side, charId, selected=[]){
+    const isFrom = side==='from';
+    const scopeVal = $(isFrom?'relFromAppearance':'relToAppearance').value;
+    const wrap = $(isFrom?'relExcludeFromWrap':'relExcludeToWrap');
+    const box = $(isFrom?'relExcludeFrom':'relExcludeTo');
+    const c = data.characters.find(x=>x.id===charId);
+    const apps = c?.appearances||[];
+    if(scopeVal!=='' || !apps.length){ wrap.style.display='none'; box.innerHTML=''; return; }
+    wrap.style.display='';
+    box.innerHTML = apps.map(a=>`<label><input type="checkbox" value="${esc(a.id)}" ${selected.includes(a.id)?'checked':''}>${esc(a.name)}</label>`).join('');
+}
+function excludeAppearanceFromRelationship(relId, charId, appId){
+    const r=data.relationships.find(x=>x.id===relId);if(!r||!appId)return;
+    const c=data.characters.find(x=>x.id===charId);
+    const look=findAppearance(c,appId);
+    if(!confirm(`Hide this relationship when viewing "${look?.name||'this appearance'}" of ${c?.name||'this character'}?`))return;
+    if(r.from===charId){
+        if(!Array.isArray(r.excludeFromAppearances))r.excludeFromAppearances=[];
+        if(!r.excludeFromAppearances.includes(appId))r.excludeFromAppearances.push(appId);
+    }else if(r.to===charId){
+        if(!Array.isArray(r.excludeToAppearances))r.excludeToAppearances=[];
+        if(!r.excludeToAppearances.includes(appId))r.excludeToAppearances.push(appId);
+    }
+    save();renderTree();
 }
 function startRelationship(id='', appId=''){
     if(data.characters.length<1){alert('Add a character before creating a relationship.');return}
@@ -897,10 +980,14 @@ function startRelationship(id='', appId=''){
     if(other)$('relTo').value=other.id;
     populateAppearanceSelect($('relFromAppearance'), $('relFrom').value, appId);
     populateAppearanceSelect($('relToAppearance'), $('relTo').value, '');
+    paintRelExcludeChecks('from', $('relFrom').value, []);
+    paintRelExcludeChecks('to', $('relTo').value, []);
     show('relationshipBack');
 }
-$('relFrom').onchange=()=>populateAppearanceSelect($('relFromAppearance'), $('relFrom').value, '');
-$('relTo').onchange=()=>populateAppearanceSelect($('relToAppearance'), $('relTo').value, '');
+$('relFrom').onchange=()=>{populateAppearanceSelect($('relFromAppearance'), $('relFrom').value, '');paintRelExcludeChecks('from', $('relFrom').value, [])};
+$('relTo').onchange=()=>{populateAppearanceSelect($('relToAppearance'), $('relTo').value, '');paintRelExcludeChecks('to', $('relTo').value, [])};
+$('relFromAppearance').onchange=()=>paintRelExcludeChecks('from', $('relFrom').value, []);
+$('relToAppearance').onchange=()=>paintRelExcludeChecks('to', $('relTo').value, []);
 function editRelationship(id){
     const r=data.relationships.find(x=>x.id===id);if(!r)return;
     startRelationship(r.from, r.fromAppearance||'');
@@ -908,6 +995,8 @@ function editRelationship(id){
     $('relFrom').value=r.from;$('relTo').value=r.to;
     populateAppearanceSelect($('relFromAppearance'), r.from, r.fromAppearance||'');
     populateAppearanceSelect($('relToAppearance'), r.to, r.toAppearance||'');
+    paintRelExcludeChecks('from', r.from, r.excludeFromAppearances||[]);
+    paintRelExcludeChecks('to', r.to, r.excludeToAppearances||[]);
     $('relFromType').value=r.fromType;$('relToType').value=r.toType;
     $('relFromStrength').value=r.fromStrength;$('relToStrength').value=r.toStrength;
     $('relNotes').value=r.notes||'';
@@ -918,8 +1007,10 @@ $('relationshipForm').onsubmit=e=>{
     const from=$('relFrom').value,to=$('relTo').value;
     const fromAppearance=$('relFromAppearance').value||'',toAppearance=$('relToAppearance').value||'';
     if(from===to && fromAppearance===toAppearance){alert('Choose two different characters, or two different appearances of the same character.');return}
+    const excludeFromAppearances=fromAppearance===''?[...$('relExcludeFrom').querySelectorAll('input:checked')].map(x=>x.value):[];
+    const excludeToAppearances=toAppearance===''?[...$('relExcludeTo').querySelectorAll('input:checked')].map(x=>x.value):[];
     const id=$('relationshipId').value||makeId();
-    const r={id,from,to,fromAppearance,toAppearance,fromType:$('relFromType').value,toType:$('relToType').value,fromStrength:Math.max(1,Math.min(5,Number($('relFromStrength').value)||3)),toStrength:Math.max(1,Math.min(5,Number($('relToStrength').value)||3)),notes:$('relNotes').value.trim()};
+    const r={id,from,to,fromAppearance,toAppearance,excludeFromAppearances,excludeToAppearances,fromType:$('relFromType').value,toType:$('relToType').value,fromStrength:Math.max(1,Math.min(5,Number($('relFromStrength').value)||3)),toStrength:Math.max(1,Math.min(5,Number($('relToStrength').value)||3)),notes:$('relNotes').value.trim()};
     const i=data.relationships.findIndex(x=>x.id===id);if(i>=0)data.relationships[i]=r;else data.relationships.push(r);
     save();hide('relationshipBack');
     $('treeFocus').value=r.from;
@@ -992,7 +1083,7 @@ function renderAppearances(){
     normalize();renderAppearanceSelectors();const c=data.characters.find(x=>x.id===$('appearanceCharacter').value)||data.characters[0];const list=$('appearanceList');if(!c){list.innerHTML='<div class="empty">Create a character before adding appearances.</div>';return}
     const sortBy=$('appearanceSort')?.value||'order';
     const looks=[...c.appearances].sort((a,b)=>sortBy==='name'?a.name.localeCompare(b.name):(Number(a.order)||0)-(Number(b.order)||0)||a.name.localeCompare(b.name));
-    list.innerHTML=looks.map(a=>`<article class="power-card${a.canon===false?' noncanon':''}">${a.photo?`<img data-photo-path="${esc(a.photo)}" style="width:100%;height:170px;object-fit:contain;background:#0d1520;border-radius:9px">`:'<div class="photo-preview" style="height:170px;display:grid;place-items:center">No appearance photo</div>'}<h3>${esc(a.name)} ${c.currentAppearance===a.id?'★':''}</h3><small class="muted">${esc(a.rarity)} · ${a.unlocked?'Unlocked':'Locked'}${a.era?` · ${esc(a.era)}`:''}</small>${a.canon===false?`<div class="badge-row"><span class="mini-badge noncanon">Non-canon${a.universe?` · ${esc(a.universe)}`:''}</span></div>`:''}<p>${esc(a.description||'No description.')}</p>${(a.modifiers||[]).length?`<div class="tag-row">${a.modifiers.map(m=>`<span class="mini-badge">${esc(m.name)} ${Number(m.delta)>0?'+':''}${Number(m.delta)}</span>`).join('')}</div>`:''}<p><b>Accessories:</b> ${esc((a.accessories||[]).join(', ')||'None listed')}</p><p><b>Colors:</b> ${esc(a.colors||'Not specified')}</p><p><b>Factions:</b> ${(a.groups||[]).map(g=>`<span class="chip" style="border-color:${esc(factionColor(g))}">${esc(g)}</span>`).join(' ')||'None assigned'}</p><div class="actions">${a.unlocked&&c.currentAppearance!==a.id?`<button class="primary" onclick="equipAppearance('${c.id}','${a.id}')">Equip</button>`:''}<button onclick="editAppearance('${c.id}','${a.id}')">Edit</button><button class="danger" onclick="deleteAppearance('${c.id}','${a.id}')">Delete</button></div></article>`).join('')||'<div class="empty">No alternate appearances for this character yet. Create their first look.</div>';
+    list.innerHTML=looks.map(a=>`<article class="power-card ${a.noncanon?'noncanon-card':''}">${a.photo?`<img data-photo-path="${esc(a.photo)}" style="width:100%;height:170px;object-fit:contain;background:#0d1520;border-radius:9px">`:'<div class="photo-preview" style="height:170px;display:grid;place-items:center">No appearance photo</div>'}<h3>${esc(a.name)} ${c.currentAppearance===a.id?'★':''}${a.noncanon?'<span class="noncanon-badge">Non-canon</span>':''}</h3><small class="muted">${esc(a.rarity)} · ${a.unlocked?'Unlocked':'Locked'}${a.era?` · ${esc(a.era)}`:''}${a.noncanon&&a.universe?` · ${esc(a.universe)}`:''}</small><p>${esc(a.description||'No description.')}</p>${(a.modifiers||[]).length?`<div class="tag-row">${a.modifiers.map(m=>`<span class="mini-badge">${esc(m.name)} ${Number(m.delta)>0?'+':''}${Number(m.delta)}</span>`).join('')}</div>`:''}<p><b>Accessories:</b> ${esc((a.accessories||[]).join(', ')||'None listed')}</p><p><b>Colors:</b> ${esc(a.colors||'Not specified')}</p><p><b>Factions:</b> ${(a.groups||[]).map(g=>`<span class="chip" style="border-color:${esc(factionColor(g))}">${esc(g)}</span>`).join(' ')||'None assigned'}</p><div class="actions">${a.unlocked&&c.currentAppearance!==a.id?`<button class="primary" onclick="equipAppearance('${c.id}','${a.id}')">Equip</button>`:''}<button onclick="editAppearance('${c.id}','${a.id}')">Edit</button><button class="danger" onclick="deleteAppearance('${c.id}','${a.id}')">Delete</button></div></article>`).join('')||'<div class="empty">No alternate appearances for this character yet. Create their first look.</div>';
     hydratePhotos(list);
 }
 $('appearanceSort').onchange=renderAppearances;
@@ -1003,7 +1094,7 @@ function renderCompareMount(){
         const mods=(a.modifiers||[]).map(m=>`${esc(m.name)} ${Number(m.delta)>0?'+':''}${Number(m.delta)}`).join(', ')||'None';
         const ep=(a.extraPowers||[]).map(pid=>data.powers.find(p=>p.id===pid)?.name).filter(Boolean).join(', ')||'None';
         const rels=data.relationships.filter(r=>(r.from===c.id&&r.fromAppearance===a.id)||(r.to===c.id&&r.toAppearance===a.id)).length;
-        return `<div class="compare-col">${a.photo?`<img data-photo-path="${esc(a.photo)}" alt="">`:'<div class="photo-preview" style="height:180px;display:grid;place-items:center">No photo</div>'}<h3>${esc(a.name)}</h3><small class="muted">${esc(a.rarity)}${a.era?` · ${esc(a.era)}`:''}</small><p class="small"><b>Factions:</b> ${esc((a.groups||[]).join(', ')||'None')}</p><p class="small"><b>Colors:</b> ${esc(a.colors||'—')}</p><p class="small"><b>Accessories:</b> ${esc((a.accessories||[]).join(', ')||'None')}</p><p class="small"><b>Stat modifiers:</b> ${mods}</p><p class="small"><b>Extra abilities:</b> ${esc(ep)}</p><p class="small"><b>Scoped relationships:</b> ${rels}</p></div>`;
+        return `<div class="compare-col">${a.photo?`<img data-photo-path="${esc(a.photo)}" alt="">`:'<div class="photo-preview" style="height:180px;display:grid;place-items:center">No photo</div>'}<h3>${esc(a.name)}${a.noncanon?'<span class="noncanon-badge">Non-canon</span>':''}</h3><small class="muted">${esc(a.rarity)}${a.era?` · ${esc(a.era)}`:''}</small><p class="small"><b>Factions:</b> ${esc((a.groups||[]).join(', ')||'None')}</p><p class="small"><b>Colors:</b> ${esc(a.colors||'—')}</p><p class="small"><b>Accessories:</b> ${esc((a.accessories||[]).join(', ')||'None')}</p><p class="small"><b>Stat modifiers:</b> ${mods}</p><p class="small"><b>Extra abilities:</b> ${esc(ep)}</p><p class="small"><b>Scoped relationships:</b> ${rels}</p></div>`;
     };
     $('compareMount').innerHTML=renderCol($('compareSelectA').value)+renderCol($('compareSelectB').value);
     hydratePhotos($('compareMount'));
@@ -1023,11 +1114,10 @@ function openAppearanceForm(ownerId,appearance=null){
     renderAppearanceSelectors();$('appearanceForm').reset();$('appearanceId').value=appearance?.id||'';$('appearanceFormTitle').textContent=appearance?'Edit appearance':'Create appearance';
     $('appearanceOwner').value=ownerId||$('appearanceCharacter').value||data.characters[0]?.id||'';
     $('appearanceName').value=appearance?.name||'';$('appearanceRarity').value=appearance?.rarity||'Rare';$('appearanceUnlocked').value=String(appearance?.unlocked??false);
-    $('appearanceEra').value=appearance?.era||'';$('appearanceOrder').value=appearance?.order??0;
-    const isAppCanon=appearance?(appearance.canon!==false):true;
-    $('appearanceCanon').value=String(isAppCanon);
+    $('appearanceCanon').value=appearance?.noncanon?'noncanon':'canon';
     $('appearanceUniverse').value=appearance?.universe||'';
-    $('appearanceUniverseWrap').style.display=isAppCanon?'none':'';
+    $('appearanceUniverseWrap').style.display=appearance?.noncanon?'':'none';
+    $('appearanceEra').value=appearance?.era||'';$('appearanceOrder').value=appearance?.order??0;
     $('appearanceDescription').value=appearance?.description||'';$('appearanceAccessories').value=(appearance?.accessories||[]).join('\n');$('appearanceColors').value=appearance?.colors||'';$('appearanceNotes').value=appearance?.notes||'';
     tempModifiers=(appearance?.modifiers||[]).map(m=>({...m}));paintAppearanceModifiers();
     $('appearancePowerChecks').innerHTML=data.powers.map(p=>`<label><input type="checkbox" value="${esc(p.id)}" ${(appearance?.extraPowers||[]).includes(p.id)?'checked':''}>${esc(p.name)}</label>`).join('')||'<span class="muted small">No abilities in the Power Library yet.</span>';
@@ -1046,7 +1136,6 @@ function deleteAppearance(cid,aid){
     save();renderAppearances();render();renderExtras();
 }
 $('appearanceCharacter').onchange=renderAppearances;$('newAppearanceBtn').onclick=()=>{if(!data.characters.length){alert('Create a character first.');return}openAppearanceForm($('appearanceCharacter').value)};
-$('appearanceCanon').onchange=()=>{$('appearanceUniverseWrap').style.display=$('appearanceCanon').value==='false'?'':'none'};
 $('appearancePhoto').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>3*1024*1024){alert('Please choose a photo under 3 MB.');e.target.value='';return;}appearancePhotoFile=f;$('appearancePreview').src=URL.createObjectURL(f);$('appearancePreview').style.display='block';};
 $('saveAppearanceBtn').onclick=async()=>{
     const owner=data.characters.find(c=>c.id===$('appearanceOwner').value);
@@ -1061,29 +1150,30 @@ $('saveAppearanceBtn').onclick=async()=>{
         if(error){alert('Photo upload failed: '+error.message);return;}
         photoToSave=path;
     }
-    const appCanon=$('appearanceCanon').value!=='false';
-    const appUniverse=appCanon?'':$('appearanceUniverse').value.trim();
-    const a={id,name:$('appearanceName').value.trim(),rarity:$('appearanceRarity').value,unlocked:$('appearanceUnlocked').value==='true',canon:appCanon,universe:appUniverse,era:$('appearanceEra').value.trim(),order:Number($('appearanceOrder').value)||0,modifiers:tempModifiers.filter(m=>m.name.trim()).map(m=>({name:m.name.trim(),delta:Number(m.delta)||0})),extraPowers:[...$('appearancePowerChecks').querySelectorAll('input:checked')].map(x=>x.value),photo:photoToSave,description:$('appearanceDescription').value.trim(),accessories:$('appearanceAccessories').value.split('\n').map(x=>x.trim()).filter(Boolean),colors:$('appearanceColors').value.trim(),notes:$('appearanceNotes').value.trim(),groups:[...$('appearanceGroupChecks').querySelectorAll('input:checked')].map(x=>x.value)};
+    const isNoncanon=$('appearanceCanon').value==='noncanon';
+    const universe=isNoncanon?$('appearanceUniverse').value.trim():'';
+    const a={id,name:$('appearanceName').value.trim(),rarity:$('appearanceRarity').value,unlocked:$('appearanceUnlocked').value==='true',noncanon:isNoncanon,universe,era:$('appearanceEra').value.trim(),order:Number($('appearanceOrder').value)||0,modifiers:tempModifiers.filter(m=>m.name.trim()).map(m=>({name:m.name.trim(),delta:Number(m.delta)||0})),extraPowers:[...$('appearancePowerChecks').querySelectorAll('input:checked')].map(x=>x.value),photo:photoToSave,description:$('appearanceDescription').value.trim(),accessories:$('appearanceAccessories').value.split('\n').map(x=>x.trim()).filter(Boolean),colors:$('appearanceColors').value.trim(),notes:$('appearanceNotes').value.trim(),groups:[...$('appearanceGroupChecks').querySelectorAll('input:checked')].map(x=>x.value)};
     const idx=owner.appearances.findIndex(x=>x.id===id);if(idx>=0)owner.appearances[idx]=a;else owner.appearances.push(a);
     if(owner.currentAppearance===id&&!a.unlocked)owner.currentAppearance='';
     save();hide('appearanceBack');$('appearanceCharacter').value=owner.id;renderAppearances();render();renderExtras();if(selectedId===owner.id)openDetail(owner.id);
 };
 
 /* ========== NON-CANON ARCHIVE ========== */
+function promoteCharacter(id){
+    const c=data.characters.find(x=>x.id===id);if(!c||!confirm(`Promote "${c.name}" to canon?`))return;
+    c.noncanon=false;save();render();renderNoncanon();
+}
 function renderNoncanon(){
     normalize();
-    const ncChars=data.characters.filter(c=>c.canon===false);
-    const branches=[...new Set([...data.noncanonEvents.map(e=>e.universe||'Unsorted universe'),...ncChars.map(c=>c.universe||'Unsorted universe')])].sort();
+    const ncChars=data.characters.filter(c=>c.noncanon);
+    $('noncanonCharactersList').innerHTML=ncChars.length?`<div class="universe-group"><div class="universe-head"><h3>Non-canon characters</h3><span class="count">${ncChars.length} character${ncChars.length===1?'':'s'}</span></div><div class="grid">${ncChars.map(c=>`<article class="fig noncanon-card" onclick="openDetail('${esc(c.id)}')">${activePhoto(c)?`<img data-photo-path="${esc(activePhoto(c))}" alt="">`:`<div class="placeholder">♟</div>`}<div class="figbody"><strong>${esc(c.name)}</strong><small>${esc(c.universe||'Unsorted universe')}</small><div class="actions" style="margin-top:8px"><button class="primary" onclick="event.stopPropagation();promoteCharacter('${esc(c.id)}')">↑ Promote to canon</button></div></div></article>`).join('')}</div></div>`:'';
+    hydratePhotos($('noncanonCharactersList'));
+
+    const branches=[...new Set(data.noncanonEvents.map(e=>e.universe||'Unsorted universe'))].sort();
     const bf=$('noncanonBranchFilter'),oldBranch=bf.value;
     bf.innerHTML='<option value="">All universes / branches</option>'+branches.map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join('');
     if(branches.includes(oldBranch))bf.value=oldBranch;
     const selectedBranch=bf.value;
-    const shownChars=selectedBranch?ncChars.filter(c=>(c.universe||'Unsorted universe')===selectedBranch):ncChars;
-    $('noncanonCharList').innerHTML=shownChars.length
-        ? `<div class="universe-group"><div class="universe-head"><h3>Non-canon characters</h3><span class="count">${shownChars.length} character${shownChars.length===1?'':'s'}</span></div><div class="grid">${shownChars.map(c=>`<article class="fig noncanon" data-nc-char="${esc(c.id)}">${activePhoto(c)?`<img data-photo-path="${esc(activePhoto(c))}" alt="">`:`<div class="placeholder">♟</div>`}<div class="figbody"><strong>${esc(c.name)}</strong><small>${esc(c.role||'Unclassified')} · ${esc(c.rarity)}</small><div class="badge-row"><span class="mini-badge noncanon">${esc(c.universe||'Unsorted universe')}</span></div><div class="actions" style="margin-top:8px"><button type="button" class="primary" onclick="event.stopPropagation();promoteCharacterToCanon('${esc(c.id)}')">↑ Promote</button></div></div></article>`).join('')}</div></div>`
-        : '';
-    hydratePhotos($('noncanonCharList'));
-    $('noncanonCharList').querySelectorAll('[data-nc-char]').forEach(el=>el.onclick=()=>openDetail(el.dataset.ncChar));
     const shown=selectedBranch?data.noncanonEvents.filter(e=>(e.universe||'Unsorted universe')===selectedBranch):data.noncanonEvents;
     if(!shown.length){$('noncanonList').innerHTML='<div class="empty">No non-canon events yet. Your alternate timelines are waiting in the wings.</div>';return}
     const groups=new Map();
@@ -1093,21 +1183,6 @@ function renderNoncanon(){
         return `<article class="world-item"><div class="sectionhead"><div><strong>${esc(e.name)}</strong><small>${esc(e.type)}${e.timeline?' · '+esc(e.timeline):''}</small></div></div><p>${esc(e.description||'No event description.')}</p><p><b>Characters:</b> ${chars}</p><p><b>Outcome:</b> ${esc(e.outcome||'Not recorded')}</p><div class="actions"><button class="primary" onclick="promoteNoncanon('${esc(e.id)}')">↑ Promote to canon</button><button onclick="editNoncanon('${esc(e.id)}')">Edit</button><button class="danger" onclick="deleteNoncanon('${esc(e.id)}')">Delete</button></div></article>`;
     }).join('')}</div>`).join('');
 }
-function promoteCharacterToCanon(id){
-    const c=data.characters.find(x=>x.id===id);if(!c||!confirm(`Move "${c.name}" to canon?`))return;
-    c.canon=true;c.universe='';
-    save();render();renderNoncanon();
-}
-function toggleCharacterCanon(id){
-    const c=data.characters.find(x=>x.id===id);if(!c)return;
-    const toCanon=c.canon===false;
-    if(!confirm(`${toCanon?'Promote':'Move'} "${c.name}" to ${toCanon?'canon':'non-canon'}?`))return;
-    c.canon=toCanon;
-    if(toCanon)c.universe='';
-    save();render();renderNoncanon();
-    if(selectedId===id)openDetail(id);
-}
-$('newNoncanonCharBtn').onclick=()=>openEditor(null,true);
 $('noncanonBranchFilter').onchange=renderNoncanon;
 function promoteNoncanon(id){
     const e=data.noncanonEvents.find(x=>x.id===id);if(!e||!confirm(`Copy "${e.name}" into your canon World Events?`))return;
@@ -1139,9 +1214,9 @@ $('saveNoncanonBtn').onclick=()=>{
 
 /* ========== GLOBAL EXPORTS & FORM HOOKS ========== */
 window.editAppearance=editAppearance;window.equipAppearance=equipAppearance;window.deleteAppearance=deleteAppearance;
-window.editNoncanon=editNoncanon;window.deleteNoncanon=deleteNoncanon;window.promoteNoncanon=promoteNoncanon;window.promoteCharacterToCanon=promoteCharacterToCanon;window.toggleCharacterCanon=toggleCharacterCanon;
+window.editNoncanon=editNoncanon;window.deleteNoncanon=deleteNoncanon;window.promoteNoncanon=promoteNoncanon;window.promoteCharacter=promoteCharacter;
 window.showCharacterRelationships=showCharacterRelationships;window.treeSelectCharacter=treeSelectCharacter;window.treeCycleAppearance=treeCycleAppearance;
-window.startRelationship=startRelationship;window.editRelationship=editRelationship;window.deleteRelationship=deleteRelationship;
+window.startRelationship=startRelationship;window.editRelationship=editRelationship;window.deleteRelationship=deleteRelationship;window.excludeAppearanceFromRelationship=excludeAppearanceFromRelationship;
 window.openPowerDetail=openPowerDetail;window.editPower=editPower;window.deletePower=deletePower;
 window.openFactionProfile=openFactionProfile;window.deleteLocation=deleteLocation;window.deleteEvent=deleteEvent;
 window.populateAppearanceSelect=populateAppearanceSelect;window.openDetail=openDetail;
