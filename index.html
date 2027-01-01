@@ -674,6 +674,19 @@ function treeSelectCharacter(id, appearanceId=''){
     treeMode='character';
     renderTree();
 }
+function treeCycleAppearance(charId, currentAppId=''){
+    const c=data.characters.find(x=>x.id===charId);
+    if(!c || !c.appearances?.length) return;
+    const order=['', ...c.appearances.map(a=>a.id)];
+    const idx=order.indexOf(currentAppId);
+    const nextApp=order[(idx+1)%order.length];
+    treeSelectCharacter(charId, nextApp);
+}
+function matchingAppearanceId(charObj, sourceLook){
+    if(!charObj || !sourceLook) return '';
+    const exact = (charObj.appearances||[]).find(a=>a.name.trim().toLowerCase()===sourceLook.name.trim().toLowerCase());
+    return exact ? exact.id : '';
+}
 function getRelationshipsForFocus(charId, appId){
     return data.relationships.filter(r=>{
         const matchFrom = r.from===charId && (r.fromAppearance==='' || (appId && r.fromAppearance===appId));
@@ -761,9 +774,11 @@ function renderTree(){
         rels.forEach(r=>{
             const outgoing=r.from===center.id && (r.fromAppearance==='' || (focusAppId && r.fromAppearance===focusAppId));
             const otherId=outgoing?r.to:r.from;
-            const otherAppId=outgoing?r.toAppearance:r.fromAppearance;
+            const rawOtherAppId=outgoing?r.toAppearance:r.fromAppearance;
+            if(otherId===center.id)return;
             const otherChar=data.characters.find(x=>x.id===otherId);
             if(!otherChar)return;
+            const otherAppId=rawOtherAppId || (!isSpecificRelationship(r) && focusLook ? matchingAppearanceId(otherChar, focusLook) : '');
             const key=`${otherId}::${otherAppId}`;
             if(key===centerKey)return;
             if(!nodeMap.has(key)){
@@ -781,7 +796,12 @@ function renderTree(){
         const validEdges=[];
         rels.forEach(r=>{
             const outgoing=r.from===center.id && (r.fromAppearance==='' || (focusAppId && r.fromAppearance===focusAppId));
-            const otherKey=`${outgoing?r.to:r.from}::${outgoing?r.toAppearance:r.fromAppearance}`;
+            const otherId=outgoing?r.to:r.from;
+            if(otherId===center.id)return;
+            const otherChar=data.characters.find(x=>x.id===otherId);
+            const rawOtherAppId=outgoing?r.toAppearance:r.fromAppearance;
+            const resolvedOtherAppId=rawOtherAppId || (!isSpecificRelationship(r) && focusLook ? matchingAppearanceId(otherChar, focusLook) : '');
+            const otherKey=`${otherId}::${resolvedOtherAppId}`;
             if(!nodeMap.has(otherKey))return;
             validEdges.push({r,fromNode:nodeMap.get(centerKey),toNode:nodeMap.get(otherKey)});
             if(!edgeGroups.has(otherKey))edgeGroups.set(otherKey,[]);
@@ -793,13 +813,18 @@ function renderTree(){
         }).join('');
         const nodes=[...nodeMap.values()].map(n=>{
             const photo=appearancePhoto(n.char,n.appId);
-            return `<button class="tree-node ${n.isCenter?'center':''}" data-tree-id="${esc(n.char.id)}" data-tree-app="${esc(n.appId)}" style="left:${n.x}px;top:${n.y}px">${photo?`<img data-photo-path="${esc(photo)}">`:'<span class="tree-avatar">♟</span>'}<b>${esc(n.char.name)}</b><small>${n.isCenter?'FOCUSED':'Click to focus'}</small><span class="node-badge ${n.isSpecific?'specific':'inherited'}">${esc(n.scopeLabel)}</span></button>`;
+            const hasApps=n.char.appearances.length>0;
+            const subLabel=n.isCenter?(hasApps?'Click to cycle look':'FOCUSED'):'Click to focus';
+            return `<button class="tree-node ${n.isCenter?'center':''}" data-tree-id="${esc(n.char.id)}" data-tree-app="${esc(n.appId)}" data-is-center="${n.isCenter?'1':'0'}" style="left:${n.x}px;top:${n.y}px">${photo?`<img data-photo-path="${esc(photo)}">`:'<span class="tree-avatar">♟</span>'}<b>${esc(n.char.name)}</b><small>${subLabel}</small><span class="node-badge ${n.isSpecific?'specific':'inherited'}">${esc(n.scopeLabel)}</span></button>`;
         }).join('');
         const stageW=Math.max(w,box.clientWidth-4),stageH=h;
         box.innerHTML=`<div class="tree-stage" id="treeStage" style="width:${stageW}px;height:${stageH}px;transform:scale(${treeZoom})"><svg viewBox="0 0 ${stageW} ${stageH}" width="${stageW}" height="${stageH}">${svgEdges}</svg>${nodes}</div>`;
         $('treeZoomLabel').textContent=Math.round(treeZoom*100)+'%';hydratePhotos(box);
         box.querySelectorAll('.tree-node').forEach(node=>{
-            node.addEventListener('click',()=>{treeSelectCharacter(node.dataset.treeId, node.dataset.treeApp||'');});
+            node.addEventListener('click',()=>{
+                if(node.dataset.isCenter==='1')treeCycleAppearance(node.dataset.treeId, node.dataset.treeApp||'');
+                else treeSelectCharacter(node.dataset.treeId, node.dataset.treeApp||'');
+            });
         });
         showCharacterRelationships(center.id, focusAppId);
         return;
@@ -1115,7 +1140,7 @@ $('saveNoncanonBtn').onclick=()=>{
 /* ========== GLOBAL EXPORTS & FORM HOOKS ========== */
 window.editAppearance=editAppearance;window.equipAppearance=equipAppearance;window.deleteAppearance=deleteAppearance;
 window.editNoncanon=editNoncanon;window.deleteNoncanon=deleteNoncanon;window.promoteNoncanon=promoteNoncanon;window.promoteCharacterToCanon=promoteCharacterToCanon;window.toggleCharacterCanon=toggleCharacterCanon;
-window.showCharacterRelationships=showCharacterRelationships;window.treeSelectCharacter=treeSelectCharacter;
+window.showCharacterRelationships=showCharacterRelationships;window.treeSelectCharacter=treeSelectCharacter;window.treeCycleAppearance=treeCycleAppearance;
 window.startRelationship=startRelationship;window.editRelationship=editRelationship;window.deleteRelationship=deleteRelationship;
 window.openPowerDetail=openPowerDetail;window.editPower=editPower;window.deletePower=deletePower;
 window.openFactionProfile=openFactionProfile;window.deleteLocation=deleteLocation;window.deleteEvent=deleteEvent;
