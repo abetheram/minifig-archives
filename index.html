@@ -240,7 +240,17 @@ $('groupCount').textContent=`${data.groups.length} groups`;$('groupList').innerH
 function groupChecks(selected=[]){$('groupChecks').innerHTML=data.groups.map(g=>`<label><input type="checkbox" value="${esc(g)}" ${selected.includes(g)?'checked':''}>${esc(g)}</label>`).join('')||'<span class="muted">No groups created yet.</span>'}
 function statEditor(stats){tempStats=stats.map(s=>({...s}));paintStats()}
 function paintStats(){$('statsEditor').innerHTML=tempStats.map((s,i)=>`<div class="statrow"><input aria-label="Stat name" data-stat-name="${i}" value="${esc(s.name)}" placeholder="Stat name"><input aria-label="Stat value" data-stat-val="${i}" type="number" min="0" max="999" value="${Number(s.value)||0}"></div>`).join('');$('statsEditor').querySelectorAll('[data-stat-name]').forEach(x=>x.oninput=()=>tempStats[+x.dataset.statName].name=x.value);$('statsEditor').querySelectorAll('[data-stat-val]').forEach(x=>x.oninput=()=>tempStats[+x.dataset.statVal].value=x.value)}
-function openEditor(c){$('characterForm').reset();$('charId').value=c?.id||'';$('editorTitle').textContent=c?'Edit character':'New character';$('name').value=c?.name||'';$('role').value=c?.role||'';$('species').value=c?.species||'';$('rarity').value=c?.rarity||'Rare';$('bioText').value=c?.bio||'';$('inventory').value=(c?.inventory||[]).join('\n');currentPhoto=c?.photo||'';$('photoPreview').style.display=currentPhoto?'block':'none';$('photoPreview').src=currentPhoto;groupChecks(c?.groups||[]);statEditor(c?.stats||[{name:'Strength',value:5},{name:'Defense',value:5},{name:'Agility',value:5},{name:'Intelligence',value:5}]);$('characterLocation').innerHTML='<option value="">No location assigned</option>'+data.locations.map(l=>`<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('');$('characterLocation').value=c?.location||'';paintCharacterPowers(c?.powers||[]);show('editorBack')}
+function openEditor(c){$('characterForm').reset();$('charId').value=c?.id||'';$('editorTitle').textContent=c?'Edit character':'New character';$('name').value=c?.name||'';$('role').value=c?.role||'';$('species').value=c?.species||'';$('rarity').value=c?.rarity||'Rare';$('bioText').value=c?.bio||'';$('inventory').value=(c?.inventory||[]).join('\n');currentPhoto=c?.photo||'';
+currentPhotoFile=null;$('photoPreview').style.display=currentPhoto?'block':'none';$('photoPreview').src='';
+if(currentPhoto){
+    const photoToLoad=currentPhoto;
+    resolvePhotoUrl(photoToLoad).then(url=>{
+        if(url && currentPhoto===photoToLoad && !currentPhotoFile){
+            $('photoPreview').src=url;
+            $('photoPreview').style.display='block';
+        }
+    });
+}groupChecks(c?.groups||[]);statEditor(c?.stats||[{name:'Strength',value:5},{name:'Defense',value:5},{name:'Agility',value:5},{name:'Intelligence',value:5}]);$('characterLocation').innerHTML='<option value="">No location assigned</option>'+data.locations.map(l=>`<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('');$('characterLocation').value=c?.location||'';paintCharacterPowers(c?.powers||[]);show('editorBack')}
 $('newBtn').onclick=()=>openEditor();$('addStat').onclick=()=>{tempStats.push({name:'New stat',value:0});paintStats()};$('photo').onchange=e=>{
  const f=e.target.files[0];
  if(!f)return;
